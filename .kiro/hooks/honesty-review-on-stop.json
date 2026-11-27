@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Honesty and evidence review",
+      "description": "Before finishing a turn, check the work against the honesty steering and log real property-test counterexamples for the Kiro write-up.",
+      "trigger": "Stop",
+      "action": {
+        "type": "agent",
+        "prompt": "Before you finish: review the changes from this turn against .kiro/steering/honesty.md. (1) Did you add any number to UI, README, docs or results that did not come from an actual run? Remove it or replace it with a real measurement. (2) Is every ghost shown with its provenance (captured / mutated / synthetic)? (3) Does any verdict depend on model output instead of a deterministic invariant? Fix it. (4) If a property-based test found a real bug during this turn and you fixed it, append an entry to docs/KIRO_COUNTEREXAMPLES.md with date, spec + property number, shrunk input, root cause and the fix. Never invent an entry. Report what you checked in one short paragraph."
+      }
+    }
+  ]
+}

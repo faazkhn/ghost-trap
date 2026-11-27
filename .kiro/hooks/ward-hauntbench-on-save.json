@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Re-release ghosts when a HauntBench app changes",
+      "description": "Runs the default threshold sweep for vulnerable and fixed variants and checks that fixed variants still survive every bundled ghost (haunted-lab Property 2).",
+      "trigger": "PostFileSave",
+      "matcher": "hauntbench/apps/.*\\.(ts|tsx)$",
+      "action": {
+        "type": "command",
+        "command": "pnpm test:hauntbench"
+      },
+      "timeout": 240
+    }
+  ]
+}

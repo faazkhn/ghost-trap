@@ -1,0 +1,253 @@
+{
+  "title": "ghost/1 specimen",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "format": {
+      "type": "string",
+      "const": "ghost/1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9.~_-]{0,127}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "species": {
+      "type": "string",
+      "enum": [
+        "tunnel-wraith",
+        "elevator-banshee",
+        "stadium-poltergeist",
+        "basement-shade",
+        "cafe-revenant",
+        "shapeshifter"
+      ]
+    },
+    "provenance": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "captured"
+            },
+            "method": {
+              "type": "string",
+              "const": "browser-probe/1"
+            }
+          },
+          "required": [
+            "kind",
+            "method"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "synthetic"
+            },
+            "generator": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            },
+            "seed": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4294967295
+            }
+          },
+          "required": [
+            "kind",
+            "generator",
+            "seed"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "mutated"
+            },
+            "parents": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9.~_-]{0,127}$"
+              }
+            },
+            "operations": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "op": {
+                    "type": "string",
+                    "enum": [
+                      "split",
+                      "stretch",
+                      "shift",
+                      "fuse",
+                      "intensify",
+                      "resample"
+                    ]
+                  },
+                  "params": {
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "additionalProperties": {
+                      "type": [
+                        "number",
+                        "string"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "op",
+                  "params"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "seed": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4294967295
+            }
+          },
+          "required": [
+            "kind",
+            "parents",
+            "operations",
+            "seed"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "capture": {
+      "type": "object",
+      "properties": {
+        "durationMs": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "connection": {
+          "type": "string",
+          "enum": [
+            "wifi",
+            "cellular",
+            "unknown"
+          ]
+        },
+        "environment": {
+          "type": "string",
+          "enum": [
+            "metro",
+            "lift",
+            "basement",
+            "venue",
+            "cafe",
+            "outdoor",
+            "indoor",
+            "other"
+          ]
+        },
+        "location": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "probeIntervalMs": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "timeoutMs": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "durationMs",
+        "connection",
+        "environment",
+        "probeIntervalMs",
+        "timeoutMs"
+      ],
+      "additionalProperties": false
+    },
+    "samples": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "t": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "rttMs": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "downKbps": {
+            "type": "number",
+            "minimum": 0
+          },
+          "upKbps": {
+            "type": "number",
+            "minimum": 0
+          },
+          "online": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "t",
+          "rttMs",
+          "online"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "license": {
+      "type": "string",
+      "const": "CC-BY-4.0"
+    }
+  },
+  "required": [
+    "format",
+    "id",
+    "name",
+    "provenance",
+    "capture",
+    "samples",
+    "license"
+  ],
+  "additionalProperties": false
+}

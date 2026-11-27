@@ -1,0 +1,6 @@
+{
+  "extends": "../../tsconfig.base.json",
+  // Purity is enforced by the compiler: ES2022 only — no DOM lib, no Node types.
+  "compilerOptions": { "noEmit": true, "lib": ["ES2022"], "types": [] },
+  "include": ["src"]
+}

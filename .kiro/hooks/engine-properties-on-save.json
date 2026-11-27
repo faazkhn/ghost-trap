@@ -1,0 +1,27 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Run engine + format property tests on save",
+      "description": "Every edit to the pure core re-runs its unit and property-based tests, so Kiro sees counterexamples immediately.",
+      "trigger": "PostFileSave",
+      "matcher": "packages/(engine|ghost-format)/src/.*\\.ts$",
+      "action": {
+        "type": "command",
+        "command": "pnpm -F @ghost-trap/ghost-format -F @ghost-trap/engine test"
+      },
+      "timeout": 180
+    },
+    {
+      "name": "Regenerate ghost JSON Schema",
+      "description": "Keeps packages/ghost-format/ghost.schema.json in sync with the zod schema.",
+      "trigger": "PostFileSave",
+      "matcher": "packages/ghost-format/src/schema\\.ts$",
+      "action": {
+        "type": "command",
+        "command": "pnpm -F @ghost-trap/ghost-format gen:schema"
+      },
+      "timeout": 60
+    }
+  ]
+}

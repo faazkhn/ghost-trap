@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.wrangler/
+.env
+*.log
+.DS_Store
+# NOTE: never ignore .kiro/ — it is required by the Kiroween rules.
+.superpowers/

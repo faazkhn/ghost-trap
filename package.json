@@ -1,0 +1,25 @@
+{
+  "name": "ghost-trap",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Catch real-world network ghosts. Discover invisible bugs. Exorcise them permanently.",
+  "license": "MIT",
+  "packageManager": "pnpm@9.12.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "pnpm -r --workspace-concurrency=1 test",
+    "typecheck": "pnpm -r typecheck",
+    "test:hauntbench": "vitest run --root hauntbench",
+    "bench": "tsx hauntbench/scripts/run-bench.ts",
+    "ghost-trap": "pnpm -F @ghost-trap/cli exec ghost-trap"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "vitest": "^5.1.2",
+    "fast-check": "^4.11.0",
+    "tsx": "^4.23.15",
+    "@types/node": "^26.6.11"
+  }
+}
