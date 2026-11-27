@@ -38,6 +38,8 @@ export interface InvariantResult {
 export interface ImpairmentStatus {
   index: number;
   status: "armed" | "unarmed";
+  /** Why an impairment did not count, e.g. "window ended before the run" or "misplaced". */
+  reason?: string;
   startMs?: number;
   endMs?: number;
 }
@@ -150,6 +152,8 @@ export async function runUniverse<S, C>(
 
   /** Network condition for one client at time t: baseline, overridden by active impairments. */
   const condition = (client: string, t: number): { offline: boolean; latencyMs: number } => {
+    // Draw first: an early offline return must not desynchronise the RNG from the control universe.
+    const jitter = 0.85 + 0.3 * netRng.next();
     let ghostLatency = 0;
     for (const a of active) {
       if (t < a.start || t >= a.end || !affects(a.clients, client)) continue;
@@ -158,7 +162,7 @@ export async function runUniverse<S, C>(
       if (seg.offline) return { offline: true, latencyMs: 0 };
       ghostLatency = Math.max(ghostLatency, seg.latencyMs);
     }
-    const base = app.baselineLatencyMs * (0.85 + 0.3 * netRng.next());
+    const base = app.baselineLatencyMs * jitter;
     return { offline: false, latencyMs: Math.max(base, ghostLatency) };
   };
 
@@ -181,6 +185,10 @@ export async function runUniverse<S, C>(
     const toMs = Math.min(Math.max(imp.window.fromMs, imp.window.toMs), tl.durationMs);
     const start = anchorAt + imp.offsetMs;
     const end = start + Math.max(0, toMs - fromMs) * scale;
+    if (end <= clock.now()) {
+      status[index] = { index, status: "unarmed", reason: "window ended before it could apply" };
+      return;
+    }
     active.push({ start, end, fromMs, scale, tl, clients: imp.clients });
     status[index] = { index, status: "armed", startMs: start, endMs: end };
     for (const seg of tl.segments) {
@@ -268,10 +276,13 @@ export async function runUniverse<S, C>(
   }
 
   // An outage that starts before its anchor can't wait for the anchor, so use the control timing.
+  const strikeAt: (number | undefined)[] = haunting.map(() => undefined);
   haunting.forEach((imp, i) => {
     if (leads[i]! >= 0) return;
     const t = opts.controlAnchors ? findAnchor(imp.anchor, opts.controlAnchors) : undefined;
-    if (t !== undefined) arm(i, t);
+    if (t === undefined) return;
+    strikeAt[i] = t + leads[i]!;
+    arm(i, t);
   });
   emit({ type: "journey:start" });
 
@@ -334,6 +345,16 @@ export async function runUniverse<S, C>(
     if (!label.startsWith("sleep")) snap(label);
   }
   if (journeyEndedAt !== undefined && !atJourneyEnd) atJourneyEnd = check();
+
+  // Control-timed placement is only valid if this universe matched the control one up to the strike.
+  const sig = (e: AnchorEvent) => `${e.type}|${e.route ?? ""}|${e.name ?? ""}|${e.client ?? ""}|${e.t}`;
+  strikeAt.forEach((at, i) => {
+    if (at === undefined || status[i]!.status !== "armed") return;
+    const before = (log: readonly AnchorEvent[]) => log.filter((e) => e.t < at).map(sig).join("\n");
+    if (before(anchors) !== before(opts.controlAnchors ?? [])) {
+      status[i] = { ...status[i]!, status: "unarmed", reason: "misplaced: this universe diverged from the control one before the strike" };
+    }
+  });
 
   const final = check();
   const invariants: InvariantResult[] = app.invariants.map((inv, i) => {

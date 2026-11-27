@@ -175,10 +175,14 @@ export function buildProgram(): Command {
       if (!parsed.ok) throw new Error(`invalid certificate: ${parsed.errors.slice(0, 3).join("; ")}`);
       const cert = parsed.value;
       const r = await replayCertificate(cert, benchApp(cert.app).variants[variantOf(o.variant)]);
-      console.log(`${cert.id} · ${cert.app} (${o.variant}) · ${cert.invariant.id}: ${r.failures}/${r.runs} runs failed → ${r.verdict.toUpperCase()}`);
+      console.log(`${cert.id} · ${cert.app} (${o.variant}) · ${cert.invariant.id}: ${r.failures}/${r.runs} runs failed, ${r.unarmed} unarmed → ${r.verdict.toUpperCase()}`);
       console.log(`scope: ${cert.scope}`);
       if (r.verdict === "fail") {
         console.error(`✕ the ghost returned: ${cert.invariant.id} broke again`);
+        process.exitCode = 1;
+      } else if (r.verdict === "unarmed") {
+        // The haunting no longer applies (e.g. the anchored route was renamed): nothing was proven.
+        console.error("⚠ unarmed: the certificate's haunting never fully fired against this build, so it cannot vouch for it. Re-record the certificate.");
         process.exitCode = 1;
       }
     });

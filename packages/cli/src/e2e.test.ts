@@ -16,6 +16,20 @@ async function config(variant: "vulnerable" | "fixed") {
   return { server, cfg: { ...exampleConfig, baseUrl: `http://127.0.0.1:${port}`, recoveryMs: 4000 } };
 }
 
+describe("adapter routing", () => {
+  it("lets the browser follow redirects (the page lands on the redirect target)", async () => {
+    const { server, cfg } = await config("vulnerable");
+    try {
+      let landed = "";
+      const r = await releaseReal({ ...cfg, recoveryMs: 0, journeys: { hop: async ({ page, baseUrl }) => { await page.goto(`${baseUrl}/go-home`); landed = new URL(page.url()).pathname; } } }, "hop", [], ghosts);
+      expect(r.control.journeyError).toBeUndefined();
+      expect(landed).toBe("/");
+    } finally {
+      server.close();
+    }
+  }, 60_000);
+});
+
 describe.each(["vulnerable", "fixed"] as const)("ghost-trap release on a real browser (%s)", (variant) => {
   let server: Server;
   let cfg: Awaited<ReturnType<typeof config>>["cfg"];

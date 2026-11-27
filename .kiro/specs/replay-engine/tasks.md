@@ -17,6 +17,9 @@
 - [x] 3. Anchors and haunting planner
   - [x] 3.1 Anchor event bus (`request:start`, `server:commit`, `response:deliver`, `ws:*`,
     `mark`); selector matching incl. route and occurrence index; unarmed reporting.
+    (Implemented: `journey:start`, `request:start`, `server:commit`, `response:deliver`, `mark`.
+    **`ws:*` anchors are not implemented yet**: no HauntBench app uses WebSockets; they arrive with
+    GhostChat, haunted-lab task 2.3.)
     - _Requirements: 2.1–2.3_
   - [x] 3.2* Property test — **Property 5: Unarmed is never a pass**
 

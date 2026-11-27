@@ -8,25 +8,25 @@
       "app": "ghostcart",
       "variant": "vulnerable",
       "runs": 1890,
-      "ms": 130
+      "ms": 133
     },
     {
       "app": "ghostcart",
       "variant": "fixed",
       "runs": 1890,
-      "ms": 115
+      "ms": 111
     },
     {
       "app": "ghostdocs",
       "variant": "vulnerable",
       "runs": 1890,
-      "ms": 174
+      "ms": 169
     },
     {
       "app": "ghostdocs",
       "variant": "fixed",
       "runs": 1890,
-      "ms": 109
+      "ms": 104
     }
   ]
 }

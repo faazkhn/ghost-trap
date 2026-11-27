@@ -1,5 +1,5 @@
 import { fingerprint, SPECIES_RULES, type Ghost, type MutationOp } from "@ghost-trap/ghost-format";
-import { mutate } from "@ghost-trap/engine";
+import { measureFidelity, mutate, type FidelityReport } from "@ghost-trap/engine";
 import { useState } from "react";
 import { download, SPECIES_LABEL } from "../data.js";
 import { useLab } from "../state.js";
@@ -26,6 +26,7 @@ function Lineage({ g, all }: { g: Ghost; all: Ghost[] }) {
 export function BestiaryPage() {
   const lab = useLab();
   const [error, setError] = useState<string>();
+  const [fidelity, setFidelity] = useState<Record<string, FidelityReport>>({});
   const lookup = (id: string) => lab.ghosts.find((g) => g.id === id);
   return (
     <section>
@@ -73,6 +74,22 @@ export function BestiaryPage() {
                 {rule ? `Rule: ${rule.rule}` : "Shapeshifter: matches no single species rule (or several)."}
               </div>
               <Lineage g={g} all={lab.ghosts} />
+              {fidelity[g.id] && (() => {
+                const fr = fidelity[g.id]!;
+                const row = (k: string, a: number | null, b: number | null, unit = "") => <span>{k} <b>{a?.toFixed(0) ?? "—"} → {b?.toFixed(0) ?? "—"}{unit}</b></span>;
+                return (
+                  <div aria-label="Replay fidelity">
+                    <div className="small muted" style={{ marginBottom: 4 }}>Replay fidelity, measured: replayed through the engine to a probe that pings like the Trapper</div>
+                    <Waveform label={`Replayed ${g.name} as observed by the fidelity probe`} segments={ghostSegments(fr.replayedGhost)} domain={[0, g.capture.durationMs]} height={40} />
+                    <div className="stats" style={{ marginTop: 6 }}>
+                      {row("longest outage", fr.captured.longestOutageMs, fr.replayed.longestOutageMs, " ms")}
+                      {row("outages", fr.captured.outageCount, fr.replayed.outageCount)}
+                      {row("median RTT", fr.captured.medianRttMs, fr.replayed.medianRttMs, " ms")}
+                      {row("availability %", fr.captured.availability * 100, fr.replayed.availability * 100)}
+                    </div>
+                  </div>
+                );
+              })()}
               <div className="row small">
                 {MUTATIONS.map((m) => (
                   <button
@@ -90,6 +107,7 @@ export function BestiaryPage() {
                     {m.label}
                   </button>
                 ))}
+                <button className="btn" onClick={async () => { try { const fr = await measureFidelity(g); setFidelity((m) => ({ ...m, [g.id]: fr })); } catch (e) { setError((e as Error).message); } }}>fidelity</button>
                 <button className="btn" onClick={() => download(`${g.id}.ghost`, JSON.stringify(g, null, 1))}>.ghost</button>
                 <button className="btn" onClick={() => { lab.setSel({ ghostId: g.id }); location.hash = "#/lab"; }}>Release →</button>
               </div>

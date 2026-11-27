@@ -71,7 +71,7 @@ narrow. Each non-happy strategy that found failures found the same invariant. Wh
 adds is the *map*, meaning where and why it breaks, plus a minimal, reproducible haunting. It is not
 more raw hits.
 
-**Speed:** a default sweep (945 cells×repeats × 2 universes = 1,890 universe runs) takes 109–174 ms
+**Speed:** a default sweep (945 cells×repeats × 2 universes = 1,890 universe runs) takes 104–169 ms
 in Node on darwin-arm64 ([`perf.json`](hauntbench/results/perf.json)). The lab shows its own
 in-browser timing for each sweep.
 

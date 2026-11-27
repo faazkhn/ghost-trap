@@ -35,6 +35,7 @@ document.getElementById("pay").onclick = async () => {
     req.on("data", (c) => { body += c; if (body.length > 10_000) req.destroy(); });
     req.on("end", () => {
       if (req.method === "GET" && url.pathname === "/") return res.writeHead(200, { "content-type": "text/html; charset=utf-8" }).end(page);
+      if (req.method === "GET" && url.pathname === "/go-home") return res.writeHead(302, { location: "/" }).end();
       if (req.method === "GET" && url.pathname === "/api/orders") return res.writeHead(200, { "content-type": "application/json" }).end(JSON.stringify(orders));
       if (req.method === "POST" && url.pathname === "/api/reset") { orders = []; return res.writeHead(204).end(); }
       if (req.method === "POST" && url.pathname === "/api/orders") {

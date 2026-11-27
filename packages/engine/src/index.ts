@@ -6,3 +6,4 @@ export * from "./mutations.js";
 export * from "./sweep.js";
 export * from "./shrink.js";
 export * from "./certificate.js";
+export * from "./fidelity.js";

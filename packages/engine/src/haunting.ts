@@ -39,9 +39,13 @@ export function outageImpairment(g: Ghost, anchor: AnchorSelector, offsetMs: num
  * outage placed at the preset anchor. Deliberately not minimal: the Exorcism Chamber shrinks it.
  */
 export function presetHaunting(g: Ghost, preset: AnchorPreset): Haunting {
+  const strike = outageImpairment(g, preset.anchor, preset.offsetMs, { padMs: 1500, ...(preset.clients ? { clients: preset.clients } : {}) });
+  // A strike placed before its anchor is timed from the control universe; a background ghost
+  // would shift the haunted timeline and misplace it, so such presets release the strike alone.
+  if (preset.offsetMs < 0) return [strike];
   const background: Impairment = { ghostId: g.id, window: { fromMs: 0, toMs: g.capture.durationMs }, anchor: { type: "journey:start" }, offsetMs: 0 };
   if (preset.clients) background.clients = preset.clients;
-  return [background, outageImpairment(g, preset.anchor, preset.offsetMs, { padMs: 1500, ...(preset.clients ? { clients: preset.clients } : {}) })];
+  return [background, strike];
 }
 
 /** `possess`: assign every impairment to the given clients only. */

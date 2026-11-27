@@ -172,12 +172,12 @@ export function createServer(opts: { specimens?: string } = {}): McpServer {
 
   server.registerTool(
     "ward",
-    { title: "Ward", description: `Re-run a certificate's minimal haunting against a variant. returned=true means the ghost came back. ${VERDICT_NOTE}`, inputSchema: { path: z.string(), variant: z.enum(["vulnerable", "fixed"]).default("fixed") } },
+    { title: "Ward", description: `Re-run a certificate's minimal haunting against a variant. returned=true means the ghost came back; vouches=false with verdict "unarmed" means the haunting no longer applies to this build, so it proves nothing. ${VERDICT_NOTE}`, inputSchema: { path: z.string(), variant: z.enum(["vulnerable", "fixed"]).default("fixed") } },
     safe(async ({ path, variant }: { path: string; variant: "vulnerable" | "fixed" }) => {
       const p = parseCertificate(readFileSync(resolve(path), "utf8"));
       if (!p.ok) throw new Error(`invalid certificate: ${p.errors.slice(0, 5).join("; ")}`);
       const r = await replayCertificate(p.value, benchApp(p.value.app).variants[variant]);
-      return json({ certificate: p.value.id, variant, ...r, returned: r.verdict === "fail", scope: p.value.scope, note: VERDICT_NOTE });
+      return json({ certificate: p.value.id, variant, ...r, returned: r.verdict === "fail", vouches: r.verdict === "pass", scope: p.value.scope, note: VERDICT_NOTE });
     }),
   );
 

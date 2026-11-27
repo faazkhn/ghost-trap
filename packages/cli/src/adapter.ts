@@ -22,7 +22,8 @@ function routeLike(route: Route): RouteLike {
     method: () => route.request().method(),
     url: () => route.request().url(),
     async fetch() {
-      const response = await route.fetch();
+      // No redirect following: the browser must see the 3xx itself, or it renders the target body at the old URL.
+      const response = await route.fetch({ maxRedirects: 0 });
       const h = response.headers()["x-ghost-commit"];
       const n = h === undefined ? NaN : Number(h);
       return Number.isFinite(n) && n >= 0 ? { response, commitOffsetMs: n } : { response };
@@ -35,7 +36,7 @@ function routeLike(route: Route): RouteLike {
 async function runOne(browser: Browser, cfg: GhostTrapConfig, journey: string, haunting: Haunting, ghosts: Record<string, Ghost>, controlAnchors: AnchorEvent[], universe: "control" | "haunted"): Promise<RealUniverse> {
   // Service workers would bypass page.route; block them so every request is seen (documented limitation).
   const ctx: BrowserContext = await browser.newContext({ baseURL: cfg.baseUrl, serviceWorkers: "block" });
-  if (cfg.reset) await cfg.reset(ctx.request);
+  await cfg.reset(ctx.request);
   const page = await ctx.newPage();
   const h = new RealHaunting(haunting, ghosts, realClock, controlAnchors);
   const origin = new URL(cfg.baseUrl).origin;

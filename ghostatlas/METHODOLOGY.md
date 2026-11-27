@@ -32,6 +32,15 @@ phones, plus clearly labelled mutated and synthetic ghosts.
   WebRTC-only and is never used for HTTP replay.
 - One-way latency in replay is estimated as RTT / 2 (an approximation; real paths are asymmetric).
 
+## Replay fidelity (measured, not assumed)
+The lab's Bestiary measures fidelity for every specimen with `measureFidelity` (`packages/engine/src/fidelity.ts`).
+It replays the ghost through the engine to a probe that pings exactly like the Trapper, rebuilds a
+specimen from what that probe observed, and shows captured vs replayed side by side. Measured on the
+synthetic seed specimens (`hauntbench/tests/fidelity.test.ts`): median RTT within 10%, availability
+within 0.05, and inferred outages that **start earlier by up to one in-flight RTT**. Probes in
+flight when an outage begins are lost, as they would be on a phone. On `syn-tunnel-wraith`, whose
+RTT climbs to ~950 ms before the tunnel, the 3.4 s outage replays as 3.9 s plus a 200 ms blip.
+
 ## Known biases
 Browser timer clamping, OS background throttling (keep the screen on), HTTP/2 connection reuse
 (the first probe after an outage may include a new TLS handshake), the Cloudflare edge location

@@ -29,8 +29,8 @@ export interface GhostTrapConfig {
   journeys: Record<string, (ctx: JourneyCtx) => Promise<void>>;
   invariants: RealInvariant[];
   anchors: Record<string, AnchorSelector>;
-  /** Restore server state between universes (control and haunted share one real server). */
-  reset?: (request: APIRequestContext) => Promise<void>;
+  /** Restore server state between universes (control and haunted share one real server). Required. */
+  reset: (request: APIRequestContext) => Promise<void>;
   /** Time to let retries and background sync finish after the journey (default 8000 ms). */
   recoveryMs?: number;
   /** Hosts besides loopback/private that you own and allow without --i-own-this-target. */
@@ -44,7 +44,8 @@ const ConfigSchema = z.object({
   journeys: z.record(z.string(), z.function()),
   invariants: z.array(z.object({ id: z.string().min(1), description: z.string(), check: z.function() })).min(1),
   anchors: z.record(z.string(), AnchorSelectorSchema),
-  reset: z.function().optional(),
+  // Required: control and haunted universes share one real server, so state must be reset between them.
+  reset: z.function(),
   recoveryMs: z.number().min(0).max(120_000).optional(),
   allowHosts: z.array(z.string()).optional(),
 });
