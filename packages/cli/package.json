@@ -3,5 +3,24 @@
   "version": "0.0.0",
   "type": "module",
   "license": "MIT",
-  "scripts": { "test": "vitest run" }
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "bin": {
+    "ghost-trap": "./bin/ghost-trap.js"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@ghost-trap/engine": "workspace:*",
+    "@ghost-trap/ghost-format": "workspace:*",
+    "@ghost-trap/ghostcart": "workspace:*",
+    "@ghost-trap/ghostdocs": "workspace:*",
+    "commander": "^15.1.0",
+    "playwright": "1.65.1",
+    "tsx": "^4.23.15",
+    "zod": "^4.6.7"
+  }
 }

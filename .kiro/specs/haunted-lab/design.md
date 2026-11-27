@@ -13,6 +13,8 @@ export const app: AppAdapter<ServerState, ClientState> = {
 export const journeys: Record<string, JourneyStep[]>;   // e.g. checkout: [addItem, pay]
 export const anchorPresets: AnchorPreset[];              // e.g. "after POST /orders commits"
 export function View(props: { client: ClientState; server: ServerState }): JSX.Element;
+// Implementation note: Views live in apps/lab/src/views so hauntbench apps stay React-free and
+// run unchanged in Node (CLI, MCP, vitest).
 ```
 Server handlers are plain async functions over an in-memory store with an explicit `commit()`
 call and a declared cost model (handler ms) on the virtual clock.

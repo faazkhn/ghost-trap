@@ -1,7 +1,7 @@
 # Implementation plan — haunted-lab
 
-- [ ] 1. App shell
-  - [ ] 1.1 Create `apps/lab` (Vite + React + TS), CSS variables from design-system steering,
+- [x] 1. App shell
+  - [x] 1.1 Create `apps/lab` (Vite + React + TS), CSS variables from design-system steering,
     routes `/trap /bestiary /lab /chamber /ward`, engine Web Worker with typed messages.
     - _Requirements: 2.1, 6.2_
 
@@ -14,26 +14,26 @@
     - _Requirements: 1.4_
   - [x] 2.4* Property test — **Property 2: Fixed variants survive the default sweep**
 
-- [ ] 3. Laboratory
-  - [ ] 3.1 Pickers (app, variant, ghost, anchor preset), Release, side-by-side universes,
+- [x] 3. Laboratory
+  - [x] 3.1 Pickers (app, variant, ghost, anchor preset), Release, side-by-side universes,
     shared scrubber, lifecycle glyphs, violation marker, Claim vs Evidence strip.
     - _Requirements: 2.1–2.4_
-  - [ ] 3.2* Property test — **Property 1: Lab determinism** (engine-level, run in vitest)
+  - [x] 3.2* Property test — **Property 1: Lab determinism** (engine-level, run in vitest)
 
-- [ ] 4. Exorcism Chamber
-  - [ ] 4.1 Shrink animation with step counter and minimal haunting card.
+- [x] 4. Exorcism Chamber
+  - [x] 4.1 Shrink animation with step counter and minimal haunting card.
     - _Requirements: 3.1_
-  - [ ] 4.2 ThresholdMap with before/after toggle and "safe region grew" summary; record perf.
+  - [x] 4.2 ThresholdMap with before/after toggle and "safe region grew" summary; record perf.
     - _Requirements: 3.2, 3.3_
 
-- [ ] 5. Bestiary
-  - [ ] 5.1 Specimen cards, waveform, provenance badges, lineage tree.
+- [x] 5. Bestiary
+  - [x] 5.1 Specimen cards, waveform, provenance badges, lineage tree. (Lineage shown as an indented list; a graphical tree is cut-list item 5.)
     - _Requirements: 4.1, 4.2_
 
-- [ ] 6. Ward
-  - [ ] 6.1 Certificate export (JSON + printable), regression test export, certificate import.
+- [x] 6. Ward
+  - [x] 6.1 Certificate export (JSON + printable), regression test export, certificate import.
     - _Requirements: 5.1, 5.2_
-  - [ ] 6.2* Property test — **Property 3: Certificate import replays**
+  - [x] 6.2* Property test — **Property 3: Certificate import replays**
 
 - [ ] 7. Polish and deploy
   - Reduced-motion support, empty states, a 3-step first-run guide ("Pick an app → Release →
