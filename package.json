@@ -14,8 +14,9 @@
     "typecheck": "pnpm -r typecheck",
     "test:hauntbench": "vitest run --root hauntbench",
     "bench": "tsx hauntbench/scripts/run-bench.ts",
-    "ghost-trap": "pnpm -F @ghost-trap/cli exec ghost-trap",
-    "synth": "tsx ghostatlas/scripts/synth.ts"
+    "ghost-trap": "node packages/cli/bin/ghost-trap.js",
+    "synth": "tsx ghostatlas/scripts/synth.ts",
+    "lab": "pnpm -F @ghost-trap/lab dev"
   },
   "devDependencies": {
     "typescript": "5.9.3",
