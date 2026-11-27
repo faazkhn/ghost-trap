@@ -84,6 +84,7 @@ Requires Node ≥ 22 and pnpm 9+.
 
 ```bash
 pnpm install
+pnpm --filter @ghost-trap/cli exec playwright install chromium
 pnpm test                 # every package + HauntBench sweeps
 pnpm lab                  # the haunted lab at http://localhost:5173
 pnpm bench                # regenerate hauntbench/results/*.json
@@ -133,7 +134,7 @@ packages/cli            ghost-trap CLI + Playwright adapter
 packages/mcp-server     MCP tools for Kiro
 apps/lab                zero-install lab (Vite + React; engine in a Web Worker) incl. the Trapper
 apps/probe-worker       Cloudflare Worker: /ping, /down, /up
-hauntbench/apps         GhostCart, GhostDocs (vulnerable + fixed, planted bugs disclosed)
+hauntbench/apps         GhostCart, GhostDocs, GhostChat (vulnerable + fixed, planted bugs disclosed)
 hauntbench/results      committed benchmark outputs
 ghostatlas              specimens (CC-BY-4.0) + METHODOLOGY
 .kiro                   steering, 5 specs with numbered correctness properties, hooks, MCP settings
@@ -151,9 +152,20 @@ ghostatlas              specimens (CC-BY-4.0) + METHODOLOGY
 - The live probe runs at https://ghost-trap-probe.ghost-trap-probe-worker.workers.dev (stateless; stores and logs nothing beyond Cloudflare's platform defaults).
 
 ## How Kiro is used
-See [`.kiro/`](.kiro) (steering, specs with numbered correctness properties, hooks, MCP settings),
-[`docs/KIRO_SESSIONS.md`](docs/KIRO_SESSIONS.md) (spec tasks Kiro executed, hooks that fired, MCP calls)
-and [`docs/KIRO_COUNTEREXAMPLES.md`](docs/KIRO_COUNTEREXAMPLES.md).
+
+- **Specs and steering.** Five specs break the capture, replay, lab and tooling work into tasks with
+  24 correctness properties. Steering keeps provenance visible and makes invariant verdicts reproducible.
+- **Kiro CLI and hooks.** Kiro implemented GhostChat from the Haunted Lab spec and amended the
+  threshold sweep spec for unarmed cells. Save hooks ran the engine and format property suites.
+- **Property-based testing.** A shrunk counterexample exposed a window-trimming bug in the replay
+  engine. The fix and regression case are recorded with the original seed.
+- **MCP.** Kiro used the project's tools to exorcise GhostChat, retrieve the certificate, and ward
+  both variants. The fixed build passed and the vulnerable build reproduced the failure.
+- **Kiro Crew.** The [Ghost Containment Unit](https://github.com/faazkhn/ghost-containment-unit)
+  schedules a nightly hunt and certificate recheck and reports their deterministic results.
+
+See the [specs, steering and hooks](.kiro), [recorded Kiro sessions](docs/KIRO_SESSIONS.md), and
+[property-test counterexamples](docs/KIRO_COUNTEREXAMPLES.md).
 
 ## License
 Code: MIT. GhostAtlas specimens: CC-BY-4.0.

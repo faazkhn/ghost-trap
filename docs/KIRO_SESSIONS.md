@@ -7,9 +7,9 @@ records (`~/.kiro/sessions/…/messages.jsonl`) and `git log`. Times are UTC.
 
 | Commit | Spec task | Result |
 |---|---|---|
-| `8bfd304` | haunted-lab **2.3 GhostChat** (vulnerable + fixed, invariants `no-silent-loss`, `no-duplicates`) | `pnpm test:hauntbench` 17/17, typecheck clean in all packages |
-| `2e4ebb6` | replay-engine **Property 8** amendment: a sweep cell with a failure is never hidden as `unarmed` | engine + HauntBench suites green |
-| `2388858` | Exorcism Certificate for GhostChat produced and warded **through the `ghost-trap` MCP server** | `certificates/ghostchat.cert.json` |
+| `542e44c` | haunted-lab **2.3 GhostChat** (vulnerable + fixed, invariants `no-silent-loss`, `no-duplicates`) | `pnpm test:hauntbench` 17/17, typecheck clean in all packages |
+| `d190225` | replay-engine **Property 8** amendment: a sweep cell with a failure is never hidden as `unarmed` | engine + HauntBench suites green |
+| `d86a783` | Exorcism Certificate for GhostChat produced and warded **through the `ghost-trap` MCP server** | `certificates/ghostchat.cert.json` |
 
 ## Agent hooks that fired during Kiro sessions
 
