@@ -2,18 +2,30 @@
   "mcpServers": {
     "context7": {
       "command": "npx",
-      "args": ["-y", "@upstash/context7-mcp"],
+      "args": [
+        "-y",
+        "@upstash/context7-mcp"
+      ],
       "disabled": false
     },
     "playwright": {
       "command": "npx",
-      "args": ["@playwright/mcp@latest"],
+      "args": [
+        "@playwright/mcp@latest"
+      ],
       "disabled": false
     },
     "ghost-trap": {
       "command": "node",
-      "args": ["packages/mcp-server/dist/index.js"],
-      "disabled": true
+      "args": [
+        "packages/mcp-server/bin/ghost-trap-mcp.js"
+      ],
+      "disabled": false,
+      "autoApprove": [
+        "list_ghosts",
+        "describe_ghost",
+        "get_certificate"
+      ]
     }
   }
 }

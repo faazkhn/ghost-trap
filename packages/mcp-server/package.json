@@ -3,5 +3,22 @@
   "version": "0.0.0",
   "type": "module",
   "license": "MIT",
-  "scripts": { "test": "vitest run" }
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "start": "node bin/ghost-trap-mcp.js"
+  },
+  "bin": {
+    "ghost-trap-mcp": "./bin/ghost-trap-mcp.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@ghost-trap/cli": "workspace:*",
+    "@ghost-trap/engine": "workspace:*",
+    "@ghost-trap/ghost-format": "workspace:*",
+    "@ghost-trap/ghostcart": "workspace:*",
+    "@ghost-trap/ghostdocs": "workspace:*",
+    "tsx": "^4.23.15",
+    "zod": "^4.6.7"
+  }
 }

@@ -10,7 +10,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "pnpm -r --workspace-concurrency=1 test",
+    "test": "pnpm -r --workspace-concurrency=1 test && pnpm test:hauntbench",
     "typecheck": "pnpm -r typecheck",
     "test:hauntbench": "vitest run --root hauntbench",
     "bench": "tsx hauntbench/scripts/run-bench.ts",

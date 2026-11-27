@@ -23,7 +23,7 @@ describe.each(["vulnerable", "fixed"] as const)("ghost-trap release on a real br
   afterAll(() => server?.close());
 
   it("phantom response after POST /api/orders commits", async () => {
-    const haunting = [outageImpairment(wraith, cfg.anchors["after-order-commit"], 0, { durationMs: 1500 })];
+    const haunting = [outageImpairment(wraith, cfg.anchors["after-order-commit"]!, 0, { durationMs: 1500 })];
     const r = await releaseReal(cfg, "checkout", haunting, ghosts);
     expect(r.control.verdict).toBe("pass");
     expect(r.haunted.records.some((x) => x.outcome === "phantom" && !x.commitApproximate)).toBe(true);

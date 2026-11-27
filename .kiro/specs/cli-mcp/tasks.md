@@ -12,7 +12,7 @@
 - [x] 4. Target safety guard.
   - _Requirements: 1.6_
   - [x] 4.1* Property test — **Property 2: Target safety**
-- [ ] 5. MCP server (`packages/mcp-server`, stdio) with the seven tools; register it in
+- [x] 5. MCP server (`packages/mcp-server`, stdio) with the seven tools; register it in
   `.kiro/settings/mcp.json` for this workspace.
   - _Requirements: 2.1, 2.2_
 - [ ] 6. Stretch: run GHOST TRAP against one real open-source web app (e.g. a self-hosted todo or
