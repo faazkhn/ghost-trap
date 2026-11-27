@@ -140,8 +140,8 @@ ghostatlas              specimens (CC-BY-4.0) + METHODOLOGY
 - GhostChat (the third HauntBench app) is not built yet.
 
 ## How Kiro is used
-See [`docs/KIRO_USAGE.md`](docs/KIRO_USAGE.md), [`docs/KIRO_COUNTEREXAMPLES.md`](docs/KIRO_COUNTEREXAMPLES.md)
-and [`.kiro/`](.kiro).
+See [`.kiro/`](.kiro) (steering, specs with numbered correctness properties, hooks, MCP settings)
+and [`docs/KIRO_COUNTEREXAMPLES.md`](docs/KIRO_COUNTEREXAMPLES.md).
 
 ## License
 Code: MIT. GhostAtlas specimens: CC-BY-4.0.
