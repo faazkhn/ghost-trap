@@ -1,0 +1,9 @@
+name = "ghost-trap-probe"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+# No KV, no D1, no logging of request contents: the probe is stateless.
+observability = { enabled = false }
+
+[vars]
+# Add your deployed lab origin here, e.g. "https://ghost-trap.pages.dev,http://localhost:5173"
+LAB_ORIGINS = "http://localhost:5173,http://localhost:4173"

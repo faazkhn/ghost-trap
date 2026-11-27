@@ -11,6 +11,9 @@
   - deliver → `route.fulfill({ response: await route.fetch() })` after the latency leg.
 - Commit point: if the server sets `x-ghost-commit: <ms-since-request-received>` we use it;
   otherwise commit ≈ time response headers arrive (documented as approximate in output).
+- Implementation note: CDP `latency` is kept at 0 and latency is applied per leg inside the route
+  handler, because the handler needs leg timing to classify phases (CDP latency would double count).
+  CDP still applies `offline` and throughput per segment (polled every 50 ms).
 - Known limitation (documented): Playwright route interception does not see requests handled by
   a service worker unless `serviceWorkers: "block"` is set; the CLI reports this explicitly.
 

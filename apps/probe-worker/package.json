@@ -1,1 +1,16 @@
-{ "name": "@ghost-trap/probe-worker", "version": "0.0.0", "private": true, "type": "module", "license": "MIT", "scripts": { "dev": "wrangler dev", "deploy": "wrangler deploy", "test": "vitest run --passWithNoTests" } }
+{
+  "name": "@ghost-trap/probe-worker",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "wrangler": "^4.168.0"
+  }
+}
