@@ -51,11 +51,14 @@ and disclosed** (see each app's README), not discoveries.
 |---|---|---|---|
 | GhostCart | 163 / 18 / 8 | 189 / 0 / 0 | 26 cells |
 | GhostDocs | 152 / 37 / 0 | 189 / 0 / 0 | 37 cells |
+| GhostChat | 58 / 126 / 0 (+ 5 unarmed) | 184 / 0 / 0 (+ 5 unarmed) | 126 cells |
 
 **Exorcism** of the lab's default Release haunting (2 impairments, 36,400 ms of ghost in total):
-both apps shrink to **1 impairment, a ~12 ms outage at 0 ms after the anchor** (`POST /orders`
-commits for GhostCart; Asha's second edit for GhostDocs). It reproduces the same invariant
-violation in **10 / 10** verification runs.
+GhostCart and GhostDocs shrink to **1 impairment, a ~12 ms outage at 0 ms after the anchor**
+(`POST /orders` commits; Asha's second edit). GhostChat shrinks to **1 impairment, a ~1,506 ms
+outage at 0 ms after `POST /messages` commits** (`no-silent-loss`). Each reproduces the same
+invariant violation in **10 / 10** verification runs. "Unarmed" cells are cells where the anchor
+never fired; they are never counted as passes.
 
 **Baselines under an equal budget** (189 haunted runs each, vulnerable variants):
 
@@ -63,15 +66,16 @@ violation in **10 / 10** verification runs.
 |---|---|---|---|---|
 | GhostCart: failing runs | 0 | 0 | 21 | 23 |
 | GhostDocs: failing runs | 0 | 63 | 98 | 37 |
+| GhostChat: failing runs | 0 | 0 | 129 | 126 |
 
-Honest reading: on GhostCart, event anchoring and random outages perform about the same. On GhostDocs,
+Honest reading: on GhostCart and GhostChat, event anchoring and random outages perform about the same. On GhostDocs,
 **random outages and static throttling find more failing runs than the event-anchored grid**. The
 last-write-wins planted bug also races under plain high latency, and GhostDocs' sweep anchor is
 narrow. Each non-happy strategy that found failures found the same invariant. What event anchoring
 adds is the *map*, meaning where and why it breaks, plus a minimal, reproducible haunting. It is not
 more raw hits.
 
-**Speed:** a default sweep (945 cells×repeats × 2 universes = 1,890 universe runs) takes 104–169 ms
+**Speed:** a default sweep (945 cells×repeats × 2 universes = 1,890 universe runs) takes 163–273 ms
 in Node on darwin-arm64 ([`perf.json`](hauntbench/results/perf.json)). The lab shows its own
 in-browser timing for each sweep.
 

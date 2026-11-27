@@ -7930,6 +7930,4144 @@
         "controlFailures": 0,
         "runs": 1890
       }
+    },
+    "ghostchat": {
+      "vulnerable": {
+        "app": "ghostchat",
+        "variant": "vulnerable",
+        "journey": "chat-session",
+        "ghostId": "syn-tunnel-wraith",
+        "anchor": {
+          "type": "server:commit",
+          "route": "POST /messages"
+        },
+        "grid": {
+          "outageMs": [
+            100,
+            200,
+            400,
+            800,
+            1200,
+            1600,
+            2400,
+            3200,
+            4800
+          ],
+          "offsetMs": [
+            -400,
+            -300,
+            -200,
+            -100,
+            0,
+            100,
+            200,
+            300,
+            400,
+            500,
+            600,
+            700,
+            800,
+            900,
+            1000,
+            1100,
+            1200,
+            1300,
+            1400,
+            1500,
+            1600
+          ]
+        },
+        "repeats": 5,
+        "seed": 20261127,
+        "cells": [
+          {
+            "outageMs": 100,
+            "offsetMs": -400,
+            "status": "unarmed",
+            "failures": 0,
+            "unarmed": 5,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 100,
+            "offsetMs": -300,
+            "status": "unarmed",
+            "failures": 0,
+            "unarmed": 5,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 100,
+            "offsetMs": -200,
+            "status": "unarmed",
+            "failures": 0,
+            "unarmed": 5,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 100,
+            "offsetMs": -100,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 100,
+            "offsetMs": 0,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 100,
+            "offsetMs": 100,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 100,
+            "offsetMs": 200,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 100,
+            "offsetMs": 300,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 100,
+            "offsetMs": 400,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 100,
+            "offsetMs": 500,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 100,
+            "offsetMs": 600,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 100,
+            "offsetMs": 700,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 100,
+            "offsetMs": 800,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 100,
+            "offsetMs": 900,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 100,
+            "offsetMs": 1000,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 100,
+            "offsetMs": 1100,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 100,
+            "offsetMs": 1200,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 100,
+            "offsetMs": 1300,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 100,
+            "offsetMs": 1400,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 100,
+            "offsetMs": 1500,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 100,
+            "offsetMs": 1600,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 200,
+            "offsetMs": -400,
+            "status": "unarmed",
+            "failures": 0,
+            "unarmed": 5,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 200,
+            "offsetMs": -300,
+            "status": "unarmed",
+            "failures": 0,
+            "unarmed": 5,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 200,
+            "offsetMs": -200,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 200,
+            "offsetMs": -100,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 200,
+            "offsetMs": 0,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 200,
+            "offsetMs": 100,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 200,
+            "offsetMs": 200,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 200,
+            "offsetMs": 300,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 200,
+            "offsetMs": 400,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 200,
+            "offsetMs": 500,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 200,
+            "offsetMs": 600,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 200,
+            "offsetMs": 700,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 200,
+            "offsetMs": 800,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 200,
+            "offsetMs": 900,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 200,
+            "offsetMs": 1000,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 200,
+            "offsetMs": 1100,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 200,
+            "offsetMs": 1200,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 200,
+            "offsetMs": 1300,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 200,
+            "offsetMs": 1400,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 200,
+            "offsetMs": 1500,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 200,
+            "offsetMs": 1600,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 400,
+            "offsetMs": -400,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 400,
+            "offsetMs": -300,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 400,
+            "offsetMs": -200,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 400,
+            "offsetMs": -100,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 400,
+            "offsetMs": 0,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 400,
+            "offsetMs": 100,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 400,
+            "offsetMs": 200,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 400,
+            "offsetMs": 300,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 400,
+            "offsetMs": 400,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 400,
+            "offsetMs": 500,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 400,
+            "offsetMs": 600,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 400,
+            "offsetMs": 700,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 400,
+            "offsetMs": 800,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 400,
+            "offsetMs": 900,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 400,
+            "offsetMs": 1000,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 400,
+            "offsetMs": 1100,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 400,
+            "offsetMs": 1200,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 400,
+            "offsetMs": 1300,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 400,
+            "offsetMs": 1400,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 400,
+            "offsetMs": 1500,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 400,
+            "offsetMs": 1600,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 800,
+            "offsetMs": -400,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 800,
+            "offsetMs": -300,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 800,
+            "offsetMs": -200,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 800,
+            "offsetMs": -100,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 800,
+            "offsetMs": 0,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 800,
+            "offsetMs": 100,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 800,
+            "offsetMs": 200,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 800,
+            "offsetMs": 300,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 800,
+            "offsetMs": 400,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 800,
+            "offsetMs": 500,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 800,
+            "offsetMs": 600,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 800,
+            "offsetMs": 700,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 800,
+            "offsetMs": 800,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 800,
+            "offsetMs": 900,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 800,
+            "offsetMs": 1000,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 800,
+            "offsetMs": 1100,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 800,
+            "offsetMs": 1200,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 800,
+            "offsetMs": 1300,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 800,
+            "offsetMs": 1400,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 800,
+            "offsetMs": 1500,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 800,
+            "offsetMs": 1600,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 1200,
+            "offsetMs": -400,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 1200,
+            "offsetMs": -300,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 1200,
+            "offsetMs": -200,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 1200,
+            "offsetMs": -100,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 1200,
+            "offsetMs": 0,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 1200,
+            "offsetMs": 100,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 1200,
+            "offsetMs": 200,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 1200,
+            "offsetMs": 300,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 1200,
+            "offsetMs": 400,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 1200,
+            "offsetMs": 500,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 1200,
+            "offsetMs": 600,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 1200,
+            "offsetMs": 700,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 1200,
+            "offsetMs": 800,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 1200,
+            "offsetMs": 900,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 1200,
+            "offsetMs": 1000,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 1200,
+            "offsetMs": 1100,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 1200,
+            "offsetMs": 1200,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 1200,
+            "offsetMs": 1300,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 1200,
+            "offsetMs": 1400,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 1200,
+            "offsetMs": 1500,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 1200,
+            "offsetMs": 1600,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 1600,
+            "offsetMs": -400,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 1600,
+            "offsetMs": -300,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 1600,
+            "offsetMs": -200,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 1600,
+            "offsetMs": -100,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 1600,
+            "offsetMs": 0,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 1600,
+            "offsetMs": 100,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 1600,
+            "offsetMs": 200,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 1600,
+            "offsetMs": 300,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 1600,
+            "offsetMs": 400,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 1600,
+            "offsetMs": 500,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 1600,
+            "offsetMs": 600,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 1600,
+            "offsetMs": 700,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 1600,
+            "offsetMs": 800,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 1600,
+            "offsetMs": 900,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 1600,
+            "offsetMs": 1000,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 1600,
+            "offsetMs": 1100,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 1600,
+            "offsetMs": 1200,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 1600,
+            "offsetMs": 1300,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 1600,
+            "offsetMs": 1400,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 1600,
+            "offsetMs": 1500,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 1600,
+            "offsetMs": 1600,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 2400,
+            "offsetMs": -400,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 2400,
+            "offsetMs": -300,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 2400,
+            "offsetMs": -200,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 2400,
+            "offsetMs": -100,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 2400,
+            "offsetMs": 0,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 2400,
+            "offsetMs": 100,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 2400,
+            "offsetMs": 200,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 2400,
+            "offsetMs": 300,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 2400,
+            "offsetMs": 400,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 2400,
+            "offsetMs": 500,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 2400,
+            "offsetMs": 600,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 2400,
+            "offsetMs": 700,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 2400,
+            "offsetMs": 800,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 2400,
+            "offsetMs": 900,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 2400,
+            "offsetMs": 1000,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 2400,
+            "offsetMs": 1100,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 2400,
+            "offsetMs": 1200,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 2400,
+            "offsetMs": 1300,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 2400,
+            "offsetMs": 1400,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 2400,
+            "offsetMs": 1500,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 2400,
+            "offsetMs": 1600,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 3200,
+            "offsetMs": -400,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 3200,
+            "offsetMs": -300,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 3200,
+            "offsetMs": -200,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 3200,
+            "offsetMs": -100,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 3200,
+            "offsetMs": 0,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 3200,
+            "offsetMs": 100,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 3200,
+            "offsetMs": 200,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 3200,
+            "offsetMs": 300,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 3200,
+            "offsetMs": 400,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 3200,
+            "offsetMs": 500,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 3200,
+            "offsetMs": 600,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 3200,
+            "offsetMs": 700,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 3200,
+            "offsetMs": 800,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 3200,
+            "offsetMs": 900,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 3200,
+            "offsetMs": 1000,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 3200,
+            "offsetMs": 1100,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 3200,
+            "offsetMs": 1200,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 3200,
+            "offsetMs": 1300,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 3200,
+            "offsetMs": 1400,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 3200,
+            "offsetMs": 1500,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 3200,
+            "offsetMs": 1600,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 4800,
+            "offsetMs": -400,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 4800,
+            "offsetMs": -300,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 4800,
+            "offsetMs": -200,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 4800,
+            "offsetMs": -100,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 4800,
+            "offsetMs": 0,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 4800,
+            "offsetMs": 100,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 4800,
+            "offsetMs": 200,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 4800,
+            "offsetMs": 300,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 4800,
+            "offsetMs": 400,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 4800,
+            "offsetMs": 500,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 4800,
+            "offsetMs": 600,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 4800,
+            "offsetMs": 700,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 4800,
+            "offsetMs": 800,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 4800,
+            "offsetMs": 900,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 4800,
+            "offsetMs": 1000,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 4800,
+            "offsetMs": 1100,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 4800,
+            "offsetMs": 1200,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 4800,
+            "offsetMs": 1300,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 4800,
+            "offsetMs": 1400,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 4800,
+            "offsetMs": 1500,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          },
+          {
+            "outageMs": 4800,
+            "offsetMs": 1600,
+            "status": "fail",
+            "failures": 5,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 1,
+            "invariantIds": [
+              "no-silent-loss"
+            ]
+          }
+        ],
+        "controlFailures": 0,
+        "runs": 1890
+      },
+      "fixed": {
+        "app": "ghostchat",
+        "variant": "fixed",
+        "journey": "chat-session",
+        "ghostId": "syn-tunnel-wraith",
+        "anchor": {
+          "type": "server:commit",
+          "route": "POST /messages"
+        },
+        "grid": {
+          "outageMs": [
+            100,
+            200,
+            400,
+            800,
+            1200,
+            1600,
+            2400,
+            3200,
+            4800
+          ],
+          "offsetMs": [
+            -400,
+            -300,
+            -200,
+            -100,
+            0,
+            100,
+            200,
+            300,
+            400,
+            500,
+            600,
+            700,
+            800,
+            900,
+            1000,
+            1100,
+            1200,
+            1300,
+            1400,
+            1500,
+            1600
+          ]
+        },
+        "repeats": 5,
+        "seed": 20261127,
+        "cells": [
+          {
+            "outageMs": 100,
+            "offsetMs": -400,
+            "status": "unarmed",
+            "failures": 0,
+            "unarmed": 5,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 100,
+            "offsetMs": -300,
+            "status": "unarmed",
+            "failures": 0,
+            "unarmed": 5,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 100,
+            "offsetMs": -200,
+            "status": "unarmed",
+            "failures": 0,
+            "unarmed": 5,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 100,
+            "offsetMs": -100,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 100,
+            "offsetMs": 0,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 100,
+            "offsetMs": 100,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 100,
+            "offsetMs": 200,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 100,
+            "offsetMs": 300,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 100,
+            "offsetMs": 400,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 100,
+            "offsetMs": 500,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 100,
+            "offsetMs": 600,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 100,
+            "offsetMs": 700,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 100,
+            "offsetMs": 800,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 100,
+            "offsetMs": 900,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 100,
+            "offsetMs": 1000,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 100,
+            "offsetMs": 1100,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 100,
+            "offsetMs": 1200,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 100,
+            "offsetMs": 1300,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 100,
+            "offsetMs": 1400,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 100,
+            "offsetMs": 1500,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 100,
+            "offsetMs": 1600,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 200,
+            "offsetMs": -400,
+            "status": "unarmed",
+            "failures": 0,
+            "unarmed": 5,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 200,
+            "offsetMs": -300,
+            "status": "unarmed",
+            "failures": 0,
+            "unarmed": 5,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 200,
+            "offsetMs": -200,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 200,
+            "offsetMs": -100,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 200,
+            "offsetMs": 0,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 200,
+            "offsetMs": 100,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 200,
+            "offsetMs": 200,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 200,
+            "offsetMs": 300,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 200,
+            "offsetMs": 400,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 200,
+            "offsetMs": 500,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 200,
+            "offsetMs": 600,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 200,
+            "offsetMs": 700,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 200,
+            "offsetMs": 800,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 200,
+            "offsetMs": 900,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 200,
+            "offsetMs": 1000,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 200,
+            "offsetMs": 1100,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 200,
+            "offsetMs": 1200,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 200,
+            "offsetMs": 1300,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 200,
+            "offsetMs": 1400,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 200,
+            "offsetMs": 1500,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 200,
+            "offsetMs": 1600,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 400,
+            "offsetMs": -400,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 400,
+            "offsetMs": -300,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 400,
+            "offsetMs": -200,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 400,
+            "offsetMs": -100,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 400,
+            "offsetMs": 0,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 400,
+            "offsetMs": 100,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 400,
+            "offsetMs": 200,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 400,
+            "offsetMs": 300,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 400,
+            "offsetMs": 400,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 400,
+            "offsetMs": 500,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 400,
+            "offsetMs": 600,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 400,
+            "offsetMs": 700,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 400,
+            "offsetMs": 800,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 400,
+            "offsetMs": 900,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 400,
+            "offsetMs": 1000,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 400,
+            "offsetMs": 1100,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 400,
+            "offsetMs": 1200,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 400,
+            "offsetMs": 1300,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 400,
+            "offsetMs": 1400,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 400,
+            "offsetMs": 1500,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 400,
+            "offsetMs": 1600,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 800,
+            "offsetMs": -400,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 800,
+            "offsetMs": -300,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 800,
+            "offsetMs": -200,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 800,
+            "offsetMs": -100,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 800,
+            "offsetMs": 0,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 800,
+            "offsetMs": 100,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 800,
+            "offsetMs": 200,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 800,
+            "offsetMs": 300,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 800,
+            "offsetMs": 400,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 800,
+            "offsetMs": 500,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 800,
+            "offsetMs": 600,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 800,
+            "offsetMs": 700,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 800,
+            "offsetMs": 800,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 800,
+            "offsetMs": 900,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 800,
+            "offsetMs": 1000,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 800,
+            "offsetMs": 1100,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 800,
+            "offsetMs": 1200,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 800,
+            "offsetMs": 1300,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 800,
+            "offsetMs": 1400,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 800,
+            "offsetMs": 1500,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 800,
+            "offsetMs": 1600,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 1200,
+            "offsetMs": -400,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 1200,
+            "offsetMs": -300,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 1200,
+            "offsetMs": -200,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 1200,
+            "offsetMs": -100,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 1200,
+            "offsetMs": 0,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 1200,
+            "offsetMs": 100,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 1200,
+            "offsetMs": 200,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 1200,
+            "offsetMs": 300,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 1200,
+            "offsetMs": 400,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 1200,
+            "offsetMs": 500,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 1200,
+            "offsetMs": 600,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 1200,
+            "offsetMs": 700,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 1200,
+            "offsetMs": 800,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 1200,
+            "offsetMs": 900,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 1200,
+            "offsetMs": 1000,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 1200,
+            "offsetMs": 1100,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 1200,
+            "offsetMs": 1200,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 1200,
+            "offsetMs": 1300,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 1200,
+            "offsetMs": 1400,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 1200,
+            "offsetMs": 1500,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 1200,
+            "offsetMs": 1600,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 1600,
+            "offsetMs": -400,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 1600,
+            "offsetMs": -300,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 1600,
+            "offsetMs": -200,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 1600,
+            "offsetMs": -100,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 1600,
+            "offsetMs": 0,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 1600,
+            "offsetMs": 100,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 1600,
+            "offsetMs": 200,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 1600,
+            "offsetMs": 300,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 1600,
+            "offsetMs": 400,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 1600,
+            "offsetMs": 500,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 1600,
+            "offsetMs": 600,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 1600,
+            "offsetMs": 700,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 1600,
+            "offsetMs": 800,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 1600,
+            "offsetMs": 900,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 1600,
+            "offsetMs": 1000,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 1600,
+            "offsetMs": 1100,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 1600,
+            "offsetMs": 1200,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 1600,
+            "offsetMs": 1300,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 1600,
+            "offsetMs": 1400,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 1600,
+            "offsetMs": 1500,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 1600,
+            "offsetMs": 1600,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 2400,
+            "offsetMs": -400,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 2400,
+            "offsetMs": -300,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 2400,
+            "offsetMs": -200,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 2400,
+            "offsetMs": -100,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 2400,
+            "offsetMs": 0,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 2400,
+            "offsetMs": 100,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 2400,
+            "offsetMs": 200,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 2400,
+            "offsetMs": 300,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 2400,
+            "offsetMs": 400,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 2400,
+            "offsetMs": 500,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 2400,
+            "offsetMs": 600,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 2400,
+            "offsetMs": 700,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 2400,
+            "offsetMs": 800,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 2400,
+            "offsetMs": 900,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 2400,
+            "offsetMs": 1000,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 2400,
+            "offsetMs": 1100,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 2400,
+            "offsetMs": 1200,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 2400,
+            "offsetMs": 1300,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 2400,
+            "offsetMs": 1400,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 2400,
+            "offsetMs": 1500,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 2400,
+            "offsetMs": 1600,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 3200,
+            "offsetMs": -400,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 3200,
+            "offsetMs": -300,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 3200,
+            "offsetMs": -200,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 3200,
+            "offsetMs": -100,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 3200,
+            "offsetMs": 0,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 3200,
+            "offsetMs": 100,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 3200,
+            "offsetMs": 200,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 3200,
+            "offsetMs": 300,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 3200,
+            "offsetMs": 400,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 3200,
+            "offsetMs": 500,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 3200,
+            "offsetMs": 600,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 3200,
+            "offsetMs": 700,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 3200,
+            "offsetMs": 800,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 3200,
+            "offsetMs": 900,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 3200,
+            "offsetMs": 1000,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 3200,
+            "offsetMs": 1100,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 3200,
+            "offsetMs": 1200,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 3200,
+            "offsetMs": 1300,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 3200,
+            "offsetMs": 1400,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 3200,
+            "offsetMs": 1500,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 3200,
+            "offsetMs": 1600,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 4800,
+            "offsetMs": -400,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 4800,
+            "offsetMs": -300,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 4800,
+            "offsetMs": -200,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 4800,
+            "offsetMs": -100,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 4800,
+            "offsetMs": 0,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 4800,
+            "offsetMs": 100,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 4800,
+            "offsetMs": 200,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 4800,
+            "offsetMs": 300,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 4800,
+            "offsetMs": 400,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 4800,
+            "offsetMs": 500,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 4800,
+            "offsetMs": 600,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 4800,
+            "offsetMs": 700,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 4800,
+            "offsetMs": 800,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 4800,
+            "offsetMs": 900,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 4800,
+            "offsetMs": 1000,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 4800,
+            "offsetMs": 1100,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 4800,
+            "offsetMs": 1200,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 4800,
+            "offsetMs": 1300,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 4800,
+            "offsetMs": 1400,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 4800,
+            "offsetMs": 1500,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          },
+          {
+            "outageMs": 4800,
+            "offsetMs": 1600,
+            "status": "pass",
+            "failures": 0,
+            "unarmed": 0,
+            "repeats": 5,
+            "rate": 0,
+            "invariantIds": []
+          }
+        ],
+        "controlFailures": 0,
+        "runs": 1890
+      }
     }
   }
 }

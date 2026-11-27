@@ -37,3 +37,14 @@ records (`~/.kiro/sessions/…/messages.jsonl`) and `git log`. Times are UTC.
 Ward verdicts returned to Kiro for `certificates/ghostchat.cert.json`: fixed variant `vouches: true`
 (the ghost does not return); vulnerable variant `returned: true` (it reproduces). Verdicts come from
 the deterministic invariants; Kiro reported them verbatim.
+
+## Kiro Crew (Ghost Containment Unit, separate repository)
+Installed into Kiro Crew 0.13.1 (`kirocrew app install`, enabled with per-app trust), then one
+full night triggered manually from Crew's scheduler:
+
+| Job | Kind | Result |
+|---|---|---|
+| `hunt-run` | command cron (no LLM) | 100 haunted runs, 59 failing cells, 3 distinct invariant violations |
+| `nightly-hunt` | Hunter agent (Kiro, `fs_read` only) | morning report written from the file, verbatim |
+| `ward-run` | command cron (no LLM) | 1 certificate re-verified on the fixed build, 0 need attention |
+| `nightly-ward` | Warden agent (Kiro, `fs_read` only) | "All clear. No returned ghosts" |

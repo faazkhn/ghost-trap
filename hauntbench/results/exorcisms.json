@@ -177,6 +177,91 @@
           "windowMs": 11.81640625
         }
       }
+    },
+    "ghostchat": {
+      "preset": "phantom-send",
+      "releaseVerdict": "fail",
+      "failed": [
+        "no-silent-loss"
+      ],
+      "invariantId": "no-silent-loss",
+      "original": [
+        {
+          "ghostId": "syn-tunnel-wraith",
+          "window": {
+            "fromMs": 0,
+            "toMs": 30000
+          },
+          "anchor": {
+            "type": "journey:start"
+          },
+          "offsetMs": 0,
+          "clients": [
+            "alice"
+          ]
+        },
+        {
+          "ghostId": "syn-tunnel-wraith",
+          "window": {
+            "fromMs": 10450,
+            "toMs": 16850
+          },
+          "anchor": {
+            "type": "server:commit",
+            "route": "POST /messages"
+          },
+          "offsetMs": -1460,
+          "clients": [
+            "alice"
+          ]
+        }
+      ],
+      "minimal": [
+        {
+          "ghostId": "syn-tunnel-wraith",
+          "window": {
+            "fromMs": 11956.25,
+            "toMs": 13462.5
+          },
+          "anchor": {
+            "type": "server:commit",
+            "route": "POST /messages"
+          },
+          "offsetMs": 0,
+          "clients": [
+            "alice"
+          ]
+        }
+      ],
+      "steps": [
+        "removed impairment 1 (30000 ms of syn-tunnel-wraith)",
+        "window 1 → 3200 ms (right end)",
+        "window 1 → 3100 ms (right end)",
+        "window 1 → 3050 ms (right end)",
+        "window 1 → 3025 ms (right end)",
+        "window 1 → 3013 ms (right end)",
+        "window 1 → 1506 ms (left end)",
+        "offset 1 → 23 ms from anchor",
+        "offset 1 → 12 ms from anchor",
+        "offset 1 → 6 ms from anchor",
+        "offset 1 → 0 ms from anchor"
+      ],
+      "candidatesTried": 27,
+      "reproduction": {
+        "runs": 10,
+        "failures": 10,
+        "rate": 1
+      },
+      "size": {
+        "before": {
+          "impairments": 2,
+          "windowMs": 36400
+        },
+        "after": {
+          "impairments": 1,
+          "windowMs": 1506.25
+        }
+      }
     }
   }
 }

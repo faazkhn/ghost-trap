@@ -36,6 +36,23 @@
         "flaky": 0,
         "unarmed": 0
       }
+    },
+    "ghostchat": {
+      "grewBy": 126,
+      "stillBroken": 0,
+      "regressions": 0,
+      "before": {
+        "pass": 58,
+        "fail": 126,
+        "flaky": 0,
+        "unarmed": 5
+      },
+      "after": {
+        "pass": 184,
+        "fail": 0,
+        "flaky": 0,
+        "unarmed": 5
+      }
     }
   }
 }
