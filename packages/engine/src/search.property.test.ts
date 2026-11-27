@@ -78,13 +78,33 @@ describe("replay-engine properties (mutations, sweep, shrink, certificates)", ()
 
   it("P8 sweep classification", async () => {
     // Feature: replay-engine, Property 8: Sweep classification — Validates: Requirements 6.1
+    // (amended 2026-11-28: cells with failures are never hidden as unarmed)
     fc.assert(
-      fc.property(fc.integer({ min: 1, max: 20 }).chain((n) => fc.tuple(fc.constant(n), fc.integer({ min: 0, max: n }))), ([n, f]) => {
-        const s = classifyCell(f, n);
-        expect(s === "pass").toBe(f === 0);
-        expect(s === "fail").toBe(f === n);
-        expect(s === "flaky").toBe(f > 0 && f < n);
-      }),
+      fc.property(
+        fc.integer({ min: 1, max: 20 }).chain((n) =>
+          fc.tuple(
+            fc.constant(n),
+            fc.integer({ min: 0, max: n }), // failures
+            fc.integer({ min: 0, max: n }),  // unarmed (may exceed n - failures; classifyCell handles it)
+          ),
+        ),
+        ([n, f, u]) => {
+          const s = classifyCell(f, n, u);
+          const armed = n - u;
+          if (f > 0) {
+            // Failures present: judge on armed runs only
+            if (armed <= 0 || f >= armed) {
+              expect(s).toBe("fail");
+            } else {
+              expect(s).toBe("flaky");
+            }
+          } else if (u > 0) {
+            expect(s).toBe("unarmed");
+          } else {
+            expect(s).toBe("pass");
+          }
+        },
+      ),
       { numRuns: 1000 },
     );
     // And a real sweep's cells agree with their own counts.
@@ -93,11 +113,33 @@ describe("replay-engine properties (mutations, sweep, shrink, certificates)", ()
         const r = await sweepThreshold(ledgerApp(), ledgerJourney, { ghost, anchor: { type: "server:commit" }, seed, repeats: 3, grid: { outageMs: [100, 900], offsetMs: [-100, 0, 60] } });
         for (const c of r.cells) {
           expect(c.status).toBe(classifyCell(c.failures, c.repeats, c.unarmed));
-          expect(c.rate).toBe(c.failures / c.repeats);
+          const armed = c.repeats - c.unarmed;
+          expect(c.rate).toBe(c.failures > 0 && armed > 0 ? c.failures / armed : 0);
         }
       }),
       { numRuns: 20 },
     );
+  });
+
+  it("mixed case: failures are not hidden by unarmed runs", () => {
+    // Unit test for the amended classifyCell: a cell with both failures and unarmed runs is
+    // classified on armed runs only, never returned as 'unarmed'.
+    // 5 repeats, 2 failures, 2 unarmed → 3 armed runs, 2 failed → flaky (rate = 2/3)
+    expect(classifyCell(2, 5, 2)).toBe("flaky");
+    // 5 repeats, 3 failures, 2 unarmed → 3 armed, all 3 failed → fail
+    expect(classifyCell(3, 5, 2)).toBe("fail");
+    // 5 repeats, 1 failure, 2 unarmed → 3 armed, 1 failed → flaky
+    expect(classifyCell(1, 5, 2)).toBe("flaky");
+    // 5 repeats, 0 failures, 2 unarmed → unarmed (no failures, some unarmed)
+    expect(classifyCell(0, 5, 2)).toBe("unarmed");
+    // 5 repeats, 0 failures, 0 unarmed → pass
+    expect(classifyCell(0, 5, 0)).toBe("pass");
+    // 5 repeats, 5 failures, 0 unarmed → fail (all armed runs failed)
+    expect(classifyCell(5, 5, 0)).toBe("fail");
+    // 5 repeats, 3 failures, 0 unarmed → flaky
+    expect(classifyCell(3, 5, 0)).toBe("flaky");
+    // Edge: failures >= repeats with unarmed (armed ≤ failures) → fail
+    expect(classifyCell(4, 4, 0)).toBe("fail");
   });
 
   it("P9 shrunk failure keeps its identity", async () => {

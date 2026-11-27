@@ -90,8 +90,11 @@ client. All parameters and the seed are stored; `rederive(lineage)` must equal t
    operation sequence and seed. Validates: Requirements 5.2
 7. **Mutations stay in bounds** — no negative latency/throughput; windows within duration.
    Validates: Requirements 5.3
-8. **Sweep classification** — a cell is `pass` iff 0 of `repeats` failed, `fail` iff all
-   failed, else `flaky` with rate = failures/repeats. Validates: Requirements 6.1
+8. **Sweep classification** — _(amended 2026-11-28: cells with failures are never hidden as
+   unarmed)_ A cell with at least one failure is classified on its armed runs only (repeats −
+   unarmed): `fail` if every armed run failed, otherwise `flaky` with rate = failures / armed
+   runs. `unarmed` is returned only when no run failed and at least one run was unarmed. A cell
+   where every run passed and none was unarmed is `pass`. Validates: Requirements 6.1
 9. **Shrunk failure keeps its identity** — the minimised haunting violates the same invariant
    id and is no larger (impairments, total window ms) than the original.
    Validates: Requirements 7.1, 7.2

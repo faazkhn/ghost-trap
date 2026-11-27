@@ -21,17 +21,26 @@ export interface Cell {
   failures: number;
   unarmed: number;
   repeats: number;
-  /** failures / repeats */
+  /** failures / armed runs (repeats − unarmed); 0 when failures is 0 */
   rate: number;
   invariantIds: string[];
 }
 
-/** pass iff 0 runs failed, fail iff all failed, otherwise flaky. Any unarmed run voids the cell. */
+/**
+ * Classify a sweep cell.
+ *
+ * If any run failed, the cell is judged on its armed runs only: 'fail' when every
+ * armed run failed, otherwise 'flaky' (rate = failures / armed runs).  'unarmed'
+ * is returned only when no run failed and at least one run was unarmed.
+ */
 export function classifyCell(failures: number, repeats: number, unarmed = 0): CellStatus {
+  if (failures > 0) {
+    const armed = repeats - unarmed;
+    if (failures >= armed) return "fail";
+    return "flaky";
+  }
   if (unarmed > 0) return "unarmed";
-  if (failures === 0) return "pass";
-  if (failures === repeats) return "fail";
-  return "flaky";
+  return "pass";
 }
 
 export interface SweepOptions {
@@ -82,7 +91,8 @@ export async function sweepThreshold<S, C>(app: AppAdapter<S, C>, journey: Journ
         if (u.haunted.verdict === "unarmed") unarmed++;
         u.haunted.failedInvariantIds.forEach((id) => ids.add(id));
       }
-      cells.push({ outageMs, offsetMs, status: classifyCell(failures, repeats, unarmed), failures, unarmed, repeats, rate: failures / repeats, invariantIds: [...ids].sort() });
+      const armed = repeats - unarmed;
+      cells.push({ outageMs, offsetMs, status: classifyCell(failures, repeats, unarmed), failures, unarmed, repeats, rate: failures > 0 && armed > 0 ? failures / armed : 0, invariantIds: [...ids].sort() });
       o.onProgress?.(cells.length, total);
     }
   }
