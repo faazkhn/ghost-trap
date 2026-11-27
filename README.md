@@ -144,11 +144,11 @@ ghostatlas              specimens (CC-BY-4.0) + METHODOLOGY
   response arrives. Output says so.
 - Prior art: CellReplay, Mahimahi, Chaosbringer, Chaos Maker and ReplicaFuzz already do trace
   replay, chaos testing and shrinking. See [DIFFERENTIATION](docs/DIFFERENTIATION.md).
-- GhostChat (the third HauntBench app) is not built yet.
 - The live probe runs at https://ghost-trap-probe.ghost-trap-probe-worker.workers.dev (stateless; stores and logs nothing beyond Cloudflare's platform defaults).
 
 ## How Kiro is used
-See [`.kiro/`](.kiro) (steering, specs with numbered correctness properties, hooks, MCP settings)
+See [`.kiro/`](.kiro) (steering, specs with numbered correctness properties, hooks, MCP settings),
+[`docs/KIRO_SESSIONS.md`](docs/KIRO_SESSIONS.md) (spec tasks Kiro executed, hooks that fired, MCP calls)
 and [`docs/KIRO_COUNTEREXAMPLES.md`](docs/KIRO_COUNTEREXAMPLES.md).
 
 ## License
