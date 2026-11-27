@@ -5,7 +5,7 @@
 
 | Variant | Behaviour |
 |---|---|
-| `vulnerable` | `pay()` sends `POST /orders`. On a network error it retries up to 2× as a **fresh request with no idempotency key**, then reports "Payment failed". The server creates a new order and card charge for every request it receives. |
+| `vulnerable` | `pay()` sends `POST /orders`. On a network error it retries up to 2× (after 2 s, then 4 s) as a **fresh request with no idempotency key**, then reports "Payment failed". The server creates a new order and card charge for every request it receives. |
 | `fixed` | One idempotency key per checkout, reused on every retry; the server returns the existing order for a repeated key. The client backs off and keeps confirming ("Connection lost — confirming your payment…") instead of claiming failure. |
 
 Cost model (virtual clock): card charge 90 ms before commit, receipt + email 140 ms after commit,

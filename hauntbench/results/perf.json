@@ -1,0 +1,32 @@
+{
+  "note": "Default-grid sweep wall time in Node (virtual clock). The lab measures its own browser time live.",
+  "node": "v26.13.1",
+  "platform": "darwin-arm64",
+  "seed": 20261127,
+  "sweeps": [
+    {
+      "app": "ghostcart",
+      "variant": "vulnerable",
+      "runs": 1890,
+      "ms": 130
+    },
+    {
+      "app": "ghostcart",
+      "variant": "fixed",
+      "runs": 1890,
+      "ms": 115
+    },
+    {
+      "app": "ghostdocs",
+      "variant": "vulnerable",
+      "runs": 1890,
+      "ms": 174
+    },
+    {
+      "app": "ghostdocs",
+      "variant": "fixed",
+      "runs": 1890,
+      "ms": 109
+    }
+  ]
+}

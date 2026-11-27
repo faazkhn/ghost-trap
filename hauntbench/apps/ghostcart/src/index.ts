@@ -142,7 +142,7 @@ function variant(kind: "vulnerable" | "fixed"): AppAdapter<CartServer, CartClien
               s.status = "reconnecting";
               s.message = "Connection lost — confirming your payment…";
             }
-            await ctx.sleep(fixed ? Math.min(500 * 2 ** attempt, 2000) : 600 * (attempt + 1));
+            await ctx.sleep(fixed ? Math.min(500 * 2 ** attempt, 2000) : 2000 * (attempt + 1));
           }
         }
         if (fixed) {

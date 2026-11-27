@@ -1,0 +1,182 @@
+{
+  "seed": 20261127,
+  "ghost": "syn-tunnel-wraith",
+  "ghostProvenance": "synthetic",
+  "exorcisms": {
+    "ghostcart": {
+      "preset": "phantom",
+      "releaseVerdict": "fail",
+      "failed": [
+        "one-order-per-checkout",
+        "ui-matches-ledger"
+      ],
+      "invariantId": "one-order-per-checkout",
+      "original": [
+        {
+          "ghostId": "syn-tunnel-wraith",
+          "window": {
+            "fromMs": 0,
+            "toMs": 30000
+          },
+          "anchor": {
+            "type": "journey:start"
+          },
+          "offsetMs": 0
+        },
+        {
+          "ghostId": "syn-tunnel-wraith",
+          "window": {
+            "fromMs": 10450,
+            "toMs": 16850
+          },
+          "anchor": {
+            "type": "server:commit",
+            "route": "POST /orders"
+          },
+          "offsetMs": -1460
+        }
+      ],
+      "minimal": [
+        {
+          "ghostId": "syn-tunnel-wraith",
+          "window": {
+            "fromMs": 11950.68359375,
+            "toMs": 11962.5
+          },
+          "anchor": {
+            "type": "server:commit",
+            "route": "POST /orders"
+          },
+          "offsetMs": 0
+        }
+      ],
+      "steps": [
+        "removed impairment 1 (30000 ms of syn-tunnel-wraith)",
+        "window 1 → 3200 ms (right end)",
+        "window 1 → 1600 ms (right end)",
+        "window 1 → 1550 ms (right end)",
+        "window 1 → 1525 ms (right end)",
+        "window 1 → 1513 ms (right end)",
+        "window 1 → 756 ms (left end)",
+        "window 1 → 378 ms (left end)",
+        "window 1 → 189 ms (left end)",
+        "window 1 → 95 ms (left end)",
+        "window 1 → 47 ms (left end)",
+        "window 1 → 24 ms (left end)",
+        "window 1 → 12 ms (left end)",
+        "offset 1 → 20 ms from anchor",
+        "offset 1 → 10 ms from anchor",
+        "offset 1 → 5 ms from anchor",
+        "offset 1 → 0 ms from anchor"
+      ],
+      "candidatesTried": 25,
+      "reproduction": {
+        "runs": 10,
+        "failures": 10,
+        "rate": 1
+      },
+      "size": {
+        "before": {
+          "impairments": 2,
+          "windowMs": 36400
+        },
+        "after": {
+          "impairments": 1,
+          "windowMs": 11.81640625
+        }
+      }
+    },
+    "ghostdocs": {
+      "preset": "offline-edit",
+      "releaseVerdict": "fail",
+      "failed": [
+        "acknowledged-edits-preserved"
+      ],
+      "invariantId": "acknowledged-edits-preserved",
+      "original": [
+        {
+          "ghostId": "syn-tunnel-wraith",
+          "window": {
+            "fromMs": 0,
+            "toMs": 30000
+          },
+          "anchor": {
+            "type": "journey:start"
+          },
+          "offsetMs": 0,
+          "clients": [
+            "asha"
+          ]
+        },
+        {
+          "ghostId": "syn-tunnel-wraith",
+          "window": {
+            "fromMs": 10450,
+            "toMs": 16850
+          },
+          "anchor": {
+            "type": "mark",
+            "name": "edit",
+            "client": "asha",
+            "occurrence": 2
+          },
+          "offsetMs": -1500,
+          "clients": [
+            "asha"
+          ]
+        }
+      ],
+      "minimal": [
+        {
+          "ghostId": "syn-tunnel-wraith",
+          "window": {
+            "fromMs": 11950.68359375,
+            "toMs": 11962.5
+          },
+          "anchor": {
+            "type": "mark",
+            "name": "edit",
+            "client": "asha",
+            "occurrence": 2
+          },
+          "offsetMs": 0,
+          "clients": [
+            "asha"
+          ]
+        }
+      ],
+      "steps": [
+        "removed impairment 1 (30000 ms of syn-tunnel-wraith)",
+        "window 1 → 3200 ms (right end)",
+        "window 1 → 1600 ms (right end)",
+        "window 1 → 1550 ms (right end)",
+        "window 1 → 1525 ms (right end)",
+        "window 1 → 1513 ms (right end)",
+        "window 1 → 756 ms (left end)",
+        "window 1 → 378 ms (left end)",
+        "window 1 → 189 ms (left end)",
+        "window 1 → 95 ms (left end)",
+        "window 1 → 47 ms (left end)",
+        "window 1 → 24 ms (left end)",
+        "window 1 → 12 ms (left end)",
+        "offset 1 → 0 ms from anchor"
+      ],
+      "candidatesTried": 22,
+      "reproduction": {
+        "runs": 10,
+        "failures": 10,
+        "rate": 1
+      },
+      "size": {
+        "before": {
+          "impairments": 2,
+          "windowMs": 36400
+        },
+        "after": {
+          "impairments": 1,
+          "windowMs": 11.81640625
+        }
+      }
+    }
+  }
+}

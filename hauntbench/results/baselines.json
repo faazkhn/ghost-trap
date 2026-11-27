@@ -1,0 +1,75 @@
+{
+  "seed": 20261127,
+  "ghost": "syn-tunnel-wraith",
+  "ghostProvenance": "synthetic",
+  "baselines": {
+    "ghostcart": {
+      "budgetRuns": 189,
+      "happyPath": {
+        "runs": 189,
+        "failingRuns": 0,
+        "distinctInvariantsViolated": []
+      },
+      "staticThrottle": {
+        "runs": 189,
+        "failingRuns": 0,
+        "distinctInvariantsViolated": []
+      },
+      "randomFaults": {
+        "runs": 189,
+        "failingRuns": 21,
+        "distinctInvariantsViolated": [
+          "one-order-per-checkout",
+          "ui-matches-ledger"
+        ]
+      },
+      "eventAnchored": {
+        "runs": 189,
+        "failingRuns": 23,
+        "distinctInvariantsViolated": [
+          "one-order-per-checkout",
+          "ui-matches-ledger"
+        ]
+      },
+      "notes": {
+        "staticThrottle": "Flat RTT presets (300 / 800 / 2000 ms), no outages, rotated across the budget.",
+        "randomFaults": "One outage per run at a uniform random wall-clock time in [0, 2608.773371736519] ms (the control journey's length), duration drawn from the sweep grid.",
+        "eventAnchored": "The default Haunting Threshold grid, one run per cell, anchored to the app's sweep anchor."
+      }
+    },
+    "ghostdocs": {
+      "budgetRuns": 189,
+      "happyPath": {
+        "runs": 189,
+        "failingRuns": 0,
+        "distinctInvariantsViolated": []
+      },
+      "staticThrottle": {
+        "runs": 189,
+        "failingRuns": 63,
+        "distinctInvariantsViolated": [
+          "acknowledged-edits-preserved"
+        ]
+      },
+      "randomFaults": {
+        "runs": 189,
+        "failingRuns": 98,
+        "distinctInvariantsViolated": [
+          "acknowledged-edits-preserved"
+        ]
+      },
+      "eventAnchored": {
+        "runs": 189,
+        "failingRuns": 37,
+        "distinctInvariantsViolated": [
+          "acknowledged-edits-preserved"
+        ]
+      },
+      "notes": {
+        "staticThrottle": "Flat RTT presets (300 / 800 / 2000 ms), no outages, rotated across the budget.",
+        "randomFaults": "One outage per run at a uniform random wall-clock time in [0, 2375.839391400339] ms (the control journey's length), duration drawn from the sweep grid.",
+        "eventAnchored": "The default Haunting Threshold grid, one run per cell, anchored to the app's sweep anchor."
+      }
+    }
+  }
+}

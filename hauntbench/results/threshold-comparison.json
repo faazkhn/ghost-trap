@@ -1,0 +1,41 @@
+{
+  "seed": 20261127,
+  "ghost": "syn-tunnel-wraith",
+  "ghostProvenance": "synthetic",
+  "comparisons": {
+    "ghostcart": {
+      "grewBy": 26,
+      "stillBroken": 0,
+      "regressions": 0,
+      "before": {
+        "pass": 163,
+        "fail": 18,
+        "flaky": 8,
+        "unarmed": 0
+      },
+      "after": {
+        "pass": 189,
+        "fail": 0,
+        "flaky": 0,
+        "unarmed": 0
+      }
+    },
+    "ghostdocs": {
+      "grewBy": 37,
+      "stillBroken": 0,
+      "regressions": 0,
+      "before": {
+        "pass": 152,
+        "fail": 37,
+        "flaky": 0,
+        "unarmed": 0
+      },
+      "after": {
+        "pass": 189,
+        "fail": 0,
+        "flaky": 0,
+        "unarmed": 0
+      }
+    }
+  }
+}

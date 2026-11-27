@@ -64,3 +64,25 @@ describe("ports", () => {
     expect(c.now()).toBe(100);
   });
 });
+
+import { exorcise } from "./shrink.js";
+describe("shrinker regression", () => {
+  // Shrunk counterexample from replay-engine Property 9 (fast-check seed -825878710): a 20 ms window
+  // "shrank" to 110 ms because repeated halvings overshot and inverted the window.
+  it("never inverts or grows a window while trimming", async () => {
+    const ghost: Ghost = {
+      format: "ghost/1", id: "p9-regression", name: "p9",
+      provenance: { kind: "synthetic", generator: "unit", seed: 0 },
+      capture: { durationMs: 844, connection: "cellular", environment: "other", probeIntervalMs: 100, timeoutMs: 1500 },
+      samples: [{"t": 5, "rttMs": 938.6, "online": false}, {"t": 8, "rttMs": null, "online": true}, {"t": 50, "rttMs": null, "online": true}, {"t": 111, "rttMs": 332.7, "online": false}, {"t": 121, "rttMs": 1995.5, "online": false}, {"t": 184, "rttMs": null, "online": true}, {"t": 213, "rttMs": 104, "online": false}, {"t": 219, "rttMs": null, "online": true}, {"t": 250, "rttMs": 2811.4, "online": false}, {"t": 263, "rttMs": null, "online": false}, {"t": 278, "rttMs": null, "online": false}, {"t": 360, "rttMs": 1.4, "online": false}, {"t": 366, "rttMs": 1380.9, "online": false}, {"t": 446, "rttMs": 1022.8, "online": false}, {"t": 509, "rttMs": 24.3, "online": false}, {"t": 572, "rttMs": 2999.7, "online": false}, {"t": 575, "rttMs": 1874.5, "online": false}, {"t": 579, "rttMs": null, "online": true}, {"t": 631, "rttMs": 2509, "online": false}, {"t": 711, "rttMs": null, "online": true}, {"t": 713, "rttMs": 2999.9, "online": false}, {"t": 776, "rttMs": 0.8, "online": false}],
+      license: "CC-BY-4.0",
+    };
+    const haunting = [{ ghostId: ghost.id, window: { fromMs: 4.17e-321, toMs: 4.0306485992968595 }, scale: 4.9619805615128465, anchor: { type: "mark" as const, name: "before-read" }, offsetMs: 2 }];
+    const ghosts = { [ghost.id]: ghost };
+    const first = await runUniverses(ledgerApp(), ledgerJourney, haunting, { seed: 0, ghosts });
+    expect(first.haunted.verdict).toBe("fail");
+    const r = await exorcise(ledgerApp(), ledgerJourney, haunting, { seed: 0, ghosts, invariantId: first.haunted.failedInvariantIds[0]!, k: 3, verifyRuns: 3, maxCandidates: 60 });
+    for (const imp of r.minimal) expect(imp.window.fromMs).toBeLessThanOrEqual(imp.window.toMs);
+    expect(r.size.after.windowMs).toBeLessThanOrEqual(r.size.before.windowMs);
+  });
+});

@@ -115,6 +115,11 @@ describe("replay-engine properties (mutations, sweep, shrink, certificates)", ()
         const before = sizeOf(haunting);
         expect(r.size.after.impairments).toBeLessThanOrEqual(before.impairments);
         expect(r.size.after.windowMs).toBeLessThanOrEqual(before.windowMs + 1e-9);
+        // Every shrunk window must still be a well-formed window of the ghost.
+        for (const imp of r.minimal) {
+          expect(imp.window.fromMs).toBeLessThanOrEqual(imp.window.toMs);
+          expect(imp.window.fromMs).toBeGreaterThanOrEqual(0);
+        }
         let reproduced = false;
         for (let i = 0; i < 3 && !reproduced; i++) {
           const u = await runUniverses(app, ledgerJourney, r.minimal, { seed: i === 0 ? seed : hash32(`verify#${i}`, seed), ghosts });

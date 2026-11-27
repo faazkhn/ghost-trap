@@ -25,15 +25,22 @@ describe("checkpoint: phantom response on POST /orders", () => {
     expect(v.evidence).toContain("card charged 2 times");
   });
 
-  it("vulnerable: a long outage after commit tells the user it failed while charging them", async () => {
+  it("vulnerable: the lab's default Release (whole tunnel outage, 40 ms after commit) charges twice", async () => {
     const r = await runUniverses(ghostcart.variants.vulnerable, journey, presetHaunting(wraith, phantom), { seed: 1, ghosts });
-    expect(r.haunted.verdict).toBe("fail");
+    expect(r.haunted.clients.shopper!.status).toBe("placed");
+    expect(r.haunted.server.charges.length).toBe(2);
+    expect(r.haunted.failedInvariantIds).toContain("one-order-per-checkout");
+  });
+
+  it("vulnerable: an outage longer than every retry says 'failed' while the card was charged", async () => {
+    const long = [outageImpairment(wraith, phantom.anchor, phantom.offsetMs, { durationMs: 8000 })];
+    const r = await runUniverses(ghostcart.variants.vulnerable, journey, long, { seed: 1, ghosts });
     expect(r.haunted.clients.shopper!.status).toBe("failed");
-    expect(r.haunted.failedInvariantIds).toContain("ui-matches-ledger");
+    expect(r.haunted.failedInvariantIds).toEqual(["ui-matches-ledger"]);
   });
 
   it("fixed: the same hauntings leave exactly one order", async () => {
-    for (const h of [shortOutage, presetHaunting(wraith, phantom)]) {
+    for (const h of [shortOutage, presetHaunting(wraith, phantom), [outageImpairment(wraith, phantom.anchor, phantom.offsetMs, { durationMs: 8000 })]]) {
       const r = await runUniverses(ghostcart.variants.fixed, journey, h, { seed: 1, ghosts });
       expect(r.haunted.lifecycle.some((l) => l.outcome === "phantom")).toBe(true);
       expect(r.haunted.server.orders.length).toBe(1);

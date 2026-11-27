@@ -95,6 +95,9 @@ export async function exorcise<S, C>(app: AppAdapter<S, C>, journey: Journey, or
       while (cut * (cur[i]!.scale ?? 1) >= res) {
         const imp = cur[i]!;
         const scale = imp.scale ?? 1;
+        // Never cut more than half of what is left, or an accepted cut can invert the window.
+        cut = Math.min(cut, (imp.window.toMs - imp.window.fromMs) / 2);
+        if (cut * scale < res) break;
         const next =
           side === "right"
             ? { ...imp, window: { fromMs: imp.window.fromMs, toMs: imp.window.toMs - cut } }
