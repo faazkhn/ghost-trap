@@ -31,23 +31,23 @@
   the fixed one. Record the first real counterexample in `docs/KIRO_COUNTEREXAMPLES.md` only
   if a property test found something during steps 2–4.
 
-- [ ] 6. Mutations with lineage
-  - [ ] 6.1 `split`, `stretch`, `shift`, `fuse`, `intensify`, `possess`; `rederive(lineage)`.
+- [x] 6. Mutations with lineage
+  - [x] 6.1 `split`, `stretch`, `shift`, `fuse`, `intensify`, `possess`; `rederive(lineage)`.
     - _Requirements: 5.1–5.3_
-  - [ ] 6.2* Property test — **Property 6: Mutation lineage re-derives**
-  - [ ] 6.3* Property test — **Property 7: Mutations stay in bounds**
+  - [x] 6.2* Property test — **Property 6: Mutation lineage re-derives**
+  - [x] 6.3* Property test — **Property 7: Mutations stay in bounds**
 
-- [ ] 7. Haunting Threshold sweep
-  - [ ] 7.1 `sweepThreshold` with default grid, per-cell forked RNG, repeats, before/after diff.
+- [x] 7. Haunting Threshold sweep
+  - [x] 7.1 `sweepThreshold` with default grid, per-cell forked RNG, repeats, before/after diff.
     - _Requirements: 6.1–6.3_
-  - [ ] 7.2* Property test — **Property 8: Sweep classification**
+  - [x] 7.2* Property test — **Property 8: Sweep classification**
 
-- [ ] 8. Shrinker
-  - [ ] 8.1 `exorcise(failure)` with custom shrink order and identity check; N-run verification.
+- [x] 8. Shrinker
+  - [x] 8.1 `exorcise(failure)` with custom shrink order and identity check; N-run verification.
     - _Requirements: 7.1–7.3_
-  - [ ] 8.2* Property test — **Property 9: Shrunk failure keeps its identity**
+  - [x] 8.2* Property test — **Property 9: Shrunk failure keeps its identity**
 
-- [ ] 9. Certificates
-  - [ ] 9.1 `CertificateSchema`, `buildCertificate`, `replayCertificate`.
+- [x] 9. Certificates
+  - [x] 9.1 `CertificateSchema`, `buildCertificate`, `replayCertificate`.
     - _Requirements: 8.1–8.3_
-  - [ ] 9.2* Property test — **Property 10: Certificate round trip and replay**
+  - [x] 9.2* Property test — **Property 10: Certificate round trip and replay**

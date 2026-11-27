@@ -12,7 +12,7 @@
     - _Requirements: 1.3_
   - [ ] 2.3 GhostChat vulnerable + fixed.
     - _Requirements: 1.4_
-  - [ ] 2.4* Property test — **Property 2: Fixed variants survive the default sweep**
+  - [x] 2.4* Property test — **Property 2: Fixed variants survive the default sweep**
 
 - [ ] 3. Laboratory
   - [ ] 3.1 Pickers (app, variant, ghost, anchor preset), Release, side-by-side universes,
