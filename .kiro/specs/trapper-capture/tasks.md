@@ -1,6 +1,6 @@
 # Implementation plan — trapper-capture (do this FIRST: field captures need days 1–2)
 
-- [ ] 1. Probe worker
+- [x] 1. Probe worker
   - Create `apps/probe-worker` with wrangler; implement `/ping`, `/down`, `/up`, CORS, no-store;
     deploy to the free tier; put the URL in `apps/lab/.env.example`.
   - _Requirements: 1.1, 1.2_

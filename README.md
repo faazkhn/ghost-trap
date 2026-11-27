@@ -12,7 +12,7 @@ fix.
 > Kiroween 2026 · Frankenstein · built spec-first from [`.kiro/`](.kiro)
 
 ## Try it (zero install)
-Hosted lab: _not deployed yet_. Run it locally with `pnpm lab`. Pick GhostCart → **Release** → watch
+Hosted lab: **https://ghost-trap.ghost-trap-probe-worker.workers.dev** (free, no account). Or run it locally with `pnpm lab`. Pick GhostCart → **Release** → watch
 "Order placed ✓" next to **2 orders · card charged twice** → **Exorcise** → toggle the threshold map
 vulnerable/fixed.
 
@@ -86,6 +86,13 @@ pnpm bench                # regenerate hauntbench/results/*.json
 pnpm synth                # regenerate the synthetic seed specimens
 ```
 
+### Deploy (Cloudflare Workers, free tier)
+```bash
+cd apps/probe-worker && npx wrangler deploy            # probe: /ping /down /up (set LAB_ORIGINS in wrangler.toml)
+pnpm -F @ghost-trap/lab build                         # uses apps/lab/.env.production → VITE_PROBE_URL
+cd apps/lab && npx wrangler deploy                    # static lab (wrangler.jsonc)
+```
+
 ### CLI
 ```bash
 pnpm ghost-trap list
@@ -138,6 +145,7 @@ ghostatlas              specimens (CC-BY-4.0) + METHODOLOGY
 - Prior art: CellReplay, Mahimahi, Chaosbringer, Chaos Maker and ReplicaFuzz already do trace
   replay, chaos testing and shrinking. See [DIFFERENTIATION](docs/DIFFERENTIATION.md).
 - GhostChat (the third HauntBench app) is not built yet.
+- The live probe runs at https://ghost-trap-probe.ghost-trap-probe-worker.workers.dev (stateless; stores and logs nothing beyond Cloudflare's platform defaults).
 
 ## How Kiro is used
 See [`.kiro/`](.kiro) (steering, specs with numbered correctness properties, hooks, MCP settings)

@@ -1,0 +1,6 @@
+{
+  // Static deploy of the lab (Cloudflare Workers static assets). Build first: pnpm -F @ghost-trap/lab build
+  "name": "ghost-trap",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "./dist" }
+}

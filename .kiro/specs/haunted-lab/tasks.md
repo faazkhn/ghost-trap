@@ -35,7 +35,7 @@
     - _Requirements: 5.1, 5.2_
   - [x] 6.2* Property test — **Property 3: Certificate import replays**
 
-- [ ] 7. Polish and deploy
+- [x] 7. Polish and deploy
   - Reduced-motion support, empty states, a 3-step first-run guide ("Pick an app → Release →
     Exorcise"), deploy to Cloudflare Pages, add URL to README.
   - _Requirements: 6.1–6.3_

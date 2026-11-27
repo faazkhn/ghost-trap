@@ -6,4 +6,4 @@ observability = { enabled = false }
 
 [vars]
 # Add your deployed lab origin here, e.g. "https://ghost-trap.pages.dev,http://localhost:5173"
-LAB_ORIGINS = "http://localhost:5173,http://localhost:4173"
+LAB_ORIGINS = "https://ghost-trap.ghost-trap-probe-worker.workers.dev,http://localhost:5173,http://localhost:4173"
