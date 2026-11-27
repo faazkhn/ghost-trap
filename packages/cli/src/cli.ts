@@ -18,10 +18,11 @@ import {
 } from "@ghost-trap/engine";
 import { ghostcart } from "@ghost-trap/ghostcart";
 import { ghostdocs } from "@ghost-trap/ghostdocs";
+import { ghostchat } from "@ghost-trap/ghostchat";
 import { CONFIG_TEMPLATE, loadConfig, loadGhosts, pickGhost } from "./config.js";
 import { checkTarget } from "./safety.js";
 
-const BENCH: Record<string, BenchApp> = { ghostcart, ghostdocs };
+const BENCH: Record<string, BenchApp> = { ghostcart, ghostdocs, ghostchat };
 const ATLAS_DIR = fileURLToPath(new URL("../../../ghostatlas/specimens/", import.meta.url));
 
 const benchApp = (id: string): BenchApp => {

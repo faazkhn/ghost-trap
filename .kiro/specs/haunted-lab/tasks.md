@@ -10,7 +10,7 @@
     - _Requirements: 1.1, 1.2, 1.5_
   - [x] 2.2 GhostDocs (2 clients, possess one) vulnerable + fixed.
     - _Requirements: 1.3_
-  - [ ] 2.3 GhostChat vulnerable + fixed.
+  - [x] 2.3 GhostChat vulnerable + fixed.
     - _Requirements: 1.4_
   - [x] 2.4* Property test — **Property 2: Fixed variants survive the default sweep**
 

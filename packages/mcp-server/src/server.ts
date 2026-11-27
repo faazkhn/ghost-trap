@@ -22,9 +22,10 @@ import {
 } from "@ghost-trap/engine";
 import { ghostcart } from "@ghost-trap/ghostcart";
 import { ghostdocs } from "@ghost-trap/ghostdocs";
+import { ghostchat } from "@ghost-trap/ghostchat";
 import { asciiMap, checkTarget, loadConfig, loadGhosts, pickGhost } from "@ghost-trap/cli";
 
-const BENCH: Record<string, BenchApp> = { ghostcart, ghostdocs };
+const BENCH: Record<string, BenchApp> = { ghostcart, ghostdocs, ghostchat };
 const DEFAULT_SPECIMENS = fileURLToPath(new URL("../../../ghostatlas/specimens/", import.meta.url));
 const VERDICT_NOTE = "Verdicts are computed by deterministic invariant functions, not by a model.";
 

@@ -27,6 +27,7 @@
     "@ghost-trap/engine": "workspace:*",
     "@ghost-trap/ghost-format": "workspace:*",
     "@ghost-trap/ghostcart": "workspace:*",
-    "@ghost-trap/ghostdocs": "workspace:*"
+    "@ghost-trap/ghostdocs": "workspace:*",
+    "@ghost-trap/ghostchat": "workspace:*"
   }
 }
