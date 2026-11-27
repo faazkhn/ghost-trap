@@ -47,6 +47,8 @@ In the CLI, the commit point is reported by an optional server header `x-ghost-c
 or, if absent, approximated as response-headers time (documented as approximate).
 
 ### Haunting planner
+_Implementation note (2026-11-27): an impairment may carry `scale` (a recorded stretch of its window) so sweep cells get exact outage durations without materialising a new ghost file. Negative offsets are placed at the control universe's anchor time + offset, because an anchor cannot be known before it fires; non-negative offsets arm when the haunted universe's own anchor fires. A universe whose haunting has any unarmed impairment and no failure gets verdict `unarmed`, never `pass`._
+
 Impairment = `{ ghostId, window: [fromMs, toMs] within the ghost, anchor: AnchorSelector,
 offsetMs, clients?: string[] }`. On anchor fire at time `ta`, schedule the window's segments to
 apply from `ta + offsetMs`. Unfired anchors → `unarmed`.

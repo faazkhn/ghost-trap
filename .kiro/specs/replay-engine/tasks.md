@@ -1,30 +1,30 @@
 # Implementation plan — replay-engine
 
-- [ ] 1. Package and ports
-  - [ ] 1.1 Create `packages/engine`; define `Clock`, `Rng` (seeded, splittable, e.g. mulberry32 +
+- [x] 1. Package and ports
+  - [x] 1.1 Create `packages/engine`; define `Clock`, `Rng` (seeded, splittable, e.g. mulberry32 +
     fork by hashing labels), `Transport`, `AppAdapter`, `Invariant` types.
     - _Requirements: 3.1, 4.1_
-  - [ ] 1.2 `VirtualClock` (priority queue of scheduled callbacks; `runUntilIdle`, `advance`).
+  - [x] 1.2 `VirtualClock` (priority queue of scheduled callbacks; `runUntilIdle`, `advance`).
 
-- [ ] 2. Fault scheduler and lifecycle model
-  - [ ] 2.1 Wrap a transport with the haunting: compute phase per request using the timeline,
+- [x] 2. Fault scheduler and lifecycle model
+  - [x] 2.1 Wrap a transport with the haunting: compute phase per request using the timeline,
     the server's `commit()` signal and latency legs; emit lifecycle records.
     - _Requirements: 1.1–1.5_
-  - [ ] 2.2* Property test — **Property 3: Pre-send/pre-commit outages never mutate server state**
-  - [ ] 2.3* Property test — **Property 4: Phantom means committed**
-  - [ ] 2.4* Property test — **Property 2: Control universe is clean**
+  - [x] 2.2* Property test — **Property 3: Pre-send/pre-commit outages never mutate server state**
+  - [x] 2.3* Property test — **Property 4: Phantom means committed**
+  - [x] 2.4* Property test — **Property 2: Control universe is clean**
 
-- [ ] 3. Anchors and haunting planner
-  - [ ] 3.1 Anchor event bus (`request:start`, `server:commit`, `response:deliver`, `ws:*`,
+- [x] 3. Anchors and haunting planner
+  - [x] 3.1 Anchor event bus (`request:start`, `server:commit`, `response:deliver`, `ws:*`,
     `mark`); selector matching incl. route and occurrence index; unarmed reporting.
     - _Requirements: 2.1–2.3_
-  - [ ] 3.2* Property test — **Property 5: Unarmed is never a pass**
+  - [x] 3.2* Property test — **Property 5: Unarmed is never a pass**
 
-- [ ] 4. Universes and invariants
-  - [ ] 4.1 `runUniverses` with shared action stream, recovery deadline, eventual invariants,
+- [x] 4. Universes and invariants
+  - [x] 4.1 `runUniverses` with shared action stream, recovery deadline, eventual invariants,
     divergence diff.
     - _Requirements: 3.1–3.3, 4.1–4.3_
-  - [ ] 4.2* Property test — **Property 1: Determinism**
+  - [x] 4.2* Property test — **Property 1: Determinism**
 
 - [ ] 5. Checkpoint — build GhostCart (see haunted-lab spec task 2.1) and confirm by hand that a
   phantom response on `POST /orders` duplicates the order in the vulnerable variant and not in
