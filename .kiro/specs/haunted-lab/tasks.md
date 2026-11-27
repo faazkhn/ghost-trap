@@ -6,9 +6,9 @@
     - _Requirements: 2.1, 6.2_
 
 - [ ] 2. HauntBench apps
-  - [ ] 2.1 GhostCart vulnerable + fixed, invariants, journeys, anchor presets, View, README.
+  - [x] 2.1 GhostCart vulnerable + fixed, invariants, journeys, anchor presets, View, README.
     - _Requirements: 1.1, 1.2, 1.5_
-  - [ ] 2.2 GhostDocs (2 clients, possess one) vulnerable + fixed.
+  - [x] 2.2 GhostDocs (2 clients, possess one) vulnerable + fixed.
     - _Requirements: 1.3_
   - [ ] 2.3 GhostChat vulnerable + fixed.
     - _Requirements: 1.4_

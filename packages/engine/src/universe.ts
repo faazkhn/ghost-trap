@@ -131,6 +131,21 @@ export async function runUniverse<S, C>(
     return timelineOf(g);
   };
 
+  /**
+   * Where the window's first offline instant lands relative to the anchor. Placement keys off this,
+   * not the window start: padding an outage with the ghost's real pre-outage conditions must not
+   * turn an "after commit" haunting into one placed from control timing.
+   */
+  const outageLead = (index: number): number => {
+    const imp = haunting[index]!;
+    const tl = ghostTl(imp.ghostId);
+    const fromMs = Math.min(imp.window.fromMs, imp.window.toMs);
+    const toMs = Math.max(imp.window.fromMs, imp.window.toMs);
+    const first = tl.segments.find((seg) => seg.offline && seg.to > fromMs && seg.from < toMs);
+    return imp.offsetMs + (first ? Math.max(first.from, fromMs) - fromMs : 0) * (imp.scale ?? 1);
+  };
+  const leads = haunting.map((_, i) => outageLead(i));
+
   const affects = (clients: string[] | undefined, client: string) => !clients || clients.includes(client);
 
   /** Network condition for one client at time t: baseline, overridden by active impairments. */
@@ -180,7 +195,7 @@ export async function runUniverse<S, C>(
     const full = { ...ev, t: clock.now() } as AnchorEvent;
     anchors.push(full);
     haunting.forEach((imp, i) => {
-      if (imp.offsetMs < 0 || status[i]!.status === "armed" || !matchesAnchor(imp.anchor, full)) return;
+      if (leads[i]! < 0 || status[i]!.status === "armed" || !matchesAnchor(imp.anchor, full)) return;
       if (++counts[i]! === (imp.anchor.occurrence ?? 1)) arm(i, full.t);
     });
   };
@@ -252,9 +267,9 @@ export async function runUniverse<S, C>(
     handles[id] = app.createClient(id, ctx);
   }
 
-  // Negative offsets: the anchor has to be known before it happens, so use the control timing.
+  // An outage that starts before its anchor can't wait for the anchor, so use the control timing.
   haunting.forEach((imp, i) => {
-    if (imp.offsetMs >= 0) return;
+    if (leads[i]! >= 0) return;
     const t = opts.controlAnchors ? findAnchor(imp.anchor, opts.controlAnchors) : undefined;
     if (t !== undefined) arm(i, t);
   });

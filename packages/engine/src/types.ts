@@ -96,7 +96,11 @@ export const ImpairmentSchema = z.strictObject({
   /** Stretch applied to the window (a recorded `stretch`): app duration = (to - from) × scale. */
   scale: z.number().positive().optional(),
   anchor: AnchorSelectorSchema,
-  /** Where window.fromMs lands, relative to the anchor. Negative offsets use the control universe's anchor time. */
+  /**
+   * Where window.fromMs lands, relative to the anchor. If the window's first outage would start
+   * before the anchor, it is placed from the control universe's anchor time; otherwise it arms
+   * when the haunted universe's own anchor fires (conditions before that instant are skipped).
+   */
   offsetMs: z.number(),
   /** `possess`: only these clients are haunted (default: all). */
   clients: z.array(z.string()).optional(),
@@ -130,4 +134,31 @@ export interface AnchorEvent {
   route?: string;
   name?: string;
   client?: string;
+}
+
+export interface AnchorPreset {
+  id: string;
+  label: string;
+  anchor: AnchorSelector;
+  /** Where the ghost's outage begins, relative to the anchor. */
+  offsetMs: number;
+  /** `possess`: which clients the preset haunts (default: all). */
+  clients?: string[];
+}
+
+/** A HauntBench app: vulnerable and fixed variants plus what the lab needs to drive it. */
+export interface BenchApp<S = any, C = any> {
+  id: string;
+  title: string;
+  tagline: string;
+  /** Disclosed, deliberately planted bug (see the app's README). */
+  plantedBug: string;
+  fix: string;
+  variants: { vulnerable: AppAdapter<S, C>; fixed: AppAdapter<S, C> };
+  journeys: Record<string, Journey>;
+  defaultJourney: string;
+  anchorPresets: AnchorPreset[];
+  /** Anchor the Haunting Threshold sweep is measured against. */
+  sweepAnchor: AnchorSelector;
+  sweepClients?: string[];
 }

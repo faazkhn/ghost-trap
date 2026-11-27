@@ -26,7 +26,7 @@
     - _Requirements: 3.1–3.3, 4.1–4.3_
   - [x] 4.2* Property test — **Property 1: Determinism**
 
-- [ ] 5. Checkpoint — build GhostCart (see haunted-lab spec task 2.1) and confirm by hand that a
+- [x] 5. Checkpoint — build GhostCart (see haunted-lab spec task 2.1) and confirm by hand that a
   phantom response on `POST /orders` duplicates the order in the vulnerable variant and not in
   the fixed one. Record the first real counterexample in `docs/KIRO_COUNTEREXAMPLES.md` only
   if a property test found something during steps 2–4.

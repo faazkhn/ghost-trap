@@ -8,6 +8,18 @@ importers:
 
   .:
     devDependencies:
+      '@ghost-trap/engine':
+        specifier: workspace:*
+        version: link:packages/engine
+      '@ghost-trap/ghost-format':
+        specifier: workspace:*
+        version: link:packages/ghost-format
+      '@ghost-trap/ghostcart':
+        specifier: workspace:*
+        version: link:hauntbench/apps/ghostcart
+      '@ghost-trap/ghostdocs':
+        specifier: workspace:*
+        version: link:hauntbench/apps/ghostdocs
       '@types/node':
         specifier: ^26.6.11
         version: 26.6.11
@@ -27,6 +39,18 @@ importers:
   apps/lab: {}
 
   apps/probe-worker: {}
+
+  hauntbench/apps/ghostcart:
+    dependencies:
+      '@ghost-trap/engine':
+        specifier: workspace:*
+        version: link:../../../packages/engine
+
+  hauntbench/apps/ghostdocs:
+    dependencies:
+      '@ghost-trap/engine':
+        specifier: workspace:*
+        version: link:../../../packages/engine
 
   packages/cli: {}
 

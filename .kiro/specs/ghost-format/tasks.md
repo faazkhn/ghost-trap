@@ -30,7 +30,7 @@
     - _Requirements: 5.1–5.3_
   - [ ] 5.2* Property test — **Property 7: Classification is measurement-only**
 
-- [ ] 6. Seed specimens
+- [x] 6. Seed specimens
   - Add 3 clearly labelled `synthetic` specimens to `ghostatlas/specimens/` (one per common
     species) so the engine and lab can be built before field captures exist.
   - _Requirements: 1.3_
