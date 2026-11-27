@@ -2,9 +2,10 @@ import { parseGhost, type Ghost } from "@ghost-trap/ghost-format";
 import type { BenchApp } from "@ghost-trap/engine";
 import { ghostcart } from "@ghost-trap/ghostcart";
 import { ghostdocs } from "@ghost-trap/ghostdocs";
+import { ghostchat } from "@ghost-trap/ghostchat";
 import { get, set, keys, del } from "idb-keyval";
 
-export const APPS: BenchApp[] = [ghostcart, ghostdocs];
+export const APPS: BenchApp[] = [ghostcart, ghostdocs, ghostchat];
 export const appById = (id: string): BenchApp => {
   const a = APPS.find((x) => x.id === id);
   if (!a) throw new Error(`unknown app ${id}`);

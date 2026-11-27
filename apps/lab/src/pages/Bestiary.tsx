@@ -49,7 +49,7 @@ export function BestiaryPage() {
             <article key={g.id} className="panel specimen">
               <div className="row" style={{ justifyContent: "space-between" }}>
                 <div className="row" style={{ gap: 10 }}>
-                  <GhostGlyph size={30} color={g.provenance.kind === "captured" ? "#6ee7c8" : g.provenance.kind === "mutated" ? "#f5b54a" : "#8b8ea3"} />
+                  <span className="portrait-slot"><GhostGlyph size={40} color={g.provenance.kind === "captured" ? "#c8f7e3" : g.provenance.kind === "mutated" ? "#ffe7a8" : "#fbf6ec"} /></span>
                   <div>
                     <div className="species">{SPECIES_LABEL[g.species ?? "shapeshifter"]}</div>
                     <div className="small muted">{g.name}</div>
@@ -58,6 +58,10 @@ export function BestiaryPage() {
                 <ProvenanceBadge p={g.provenance} />
               </div>
               <Waveform label={`Application-observed one-way latency estimate for ${g.name}`} segments={ghostSegments(g)} domain={[0, g.capture.durationMs]} height={56} />
+              <div className="meter" aria-hidden="true">
+                <span className="icon"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="#ff8a1f" stroke="#150d2b" strokeWidth="2" /></svg></span>
+                <span className="track"><span className="fill" style={{ display: "block", width: `${f.availability * 100}%` }} /></span>
+              </div>
               <div className="stats">
                 <span>duration <b>{(f.durationMs / 1000).toFixed(1)} s</b></span>
                 <span>availability <b>{(f.availability * 100).toFixed(1)}%</b></span>

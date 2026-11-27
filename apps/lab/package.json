@@ -18,7 +18,8 @@
     "@ghost-trap/ghostdocs": "workspace:*",
     "idb-keyval": "^6.3.0",
     "react": "18.3.1",
-    "react-dom": "18.3.1"
+    "react-dom": "18.3.1",
+    "@ghost-trap/ghostchat": "workspace:*"
   },
   "devDependencies": {
     "@types/react": "18.3.32",

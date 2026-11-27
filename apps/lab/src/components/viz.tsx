@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { CuteGhost } from "./scenery.js";
 import { compileTimeline, conditionAt, type Ghost, type Provenance } from "@ghost-trap/ghost-format";
 import type { Cell, Haunting, ImpairmentStatus, LifecycleRecord, SweepResult } from "@ghost-trap/engine";
 
@@ -23,11 +24,11 @@ export function Waveform({ segments, domain, height = 64, cursor, children, labe
   }
   return (
     <svg viewBox={`0 0 ${W} ${height}`} preserveAspectRatio="none" width="100%" height={height} role="img" aria-label={label} style={{ display: "block" }}>
-      <rect x="0" y="0" width={W} height={height} fill="#12131a" />
+      <rect x="0" y="0" width={W} height={height} fill="#1a1233" />
       {segments.filter((s) => s.offline).map((s, i) => (
-        <rect key={i} x={x(s.from)} y="0" width={Math.max(1.5, x(s.to) - x(s.from))} height={height} fill="rgba(155,140,255,0.28)" />
+        <rect key={i} x={x(s.from)} y="0" width={Math.max(1.5, x(s.to) - x(s.from))} height={height} fill="rgba(165,133,255,0.38)" />
       ))}
-      <path d={d} stroke="#6ee7c8" strokeWidth="1.6" fill="none" vectorEffect="non-scaling-stroke" />
+      <path d={d} stroke="#ffb04d" strokeWidth="2" fill="none" vectorEffect="non-scaling-stroke" />
       {children}
       {cursor !== undefined && <line x1={x(cursor)} x2={x(cursor)} y1="0" y2={height} stroke="#e6e6ef" strokeWidth="1" vectorEffect="non-scaling-stroke" />}
     </svg>
@@ -69,11 +70,11 @@ export function LifecycleRow({ records, domain, label }: { records: LifecycleRec
   const x = (t: number) => ((t - domain[0]) / Math.max(1, domain[1] - domain[0])) * W;
   return (
     <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" width="100%" height={H} role="img" aria-label={label}>
-      <line x1="0" x2={W} y1={H / 2} y2={H / 2} stroke="#2a2d3a" />
+      <line x1="0" x2={W} y1={H / 2} y2={H / 2} stroke="#3d2f63" />
       {records.map((r) => (
         <g key={r.id}>
           {r.endedAt !== undefined && <line x1={x(r.sentAt)} x2={x(r.endedAt)} y1={H / 2} y2={H / 2} stroke={r.outcome === "delivered" ? "#3b4a55" : "#ff5d6c"} strokeWidth="3" vectorEffect="non-scaling-stroke" />}
-          <text x={x(r.sentAt)} y={H / 2 + 4} fontSize="11" textAnchor="middle" fill="#8b8ea3">●</text>
+          <text x={x(r.sentAt)} y={H / 2 + 4} fontSize="11" textAnchor="middle" fill="#c9bde9">●</text>
           {r.committedAt !== undefined && <text x={x(r.committedAt)} y={H / 2 + 4} fontSize="11" textAnchor="middle" fill="#9b8cff">◆</text>}
           {r.endedAt !== undefined && (
             <text x={x(r.endedAt)} y={H / 2 + 5} fontSize="13" textAnchor="middle" fill={r.outcome === "delivered" ? "#6ee7c8" : "#ff5d6c"}>
@@ -96,17 +97,11 @@ export function ProvenanceBadge({ p }: { p: Provenance }) {
   );
 }
 
-export function GhostGlyph({ size = 40, color = "#9b8cff", className = "drift" }: { size?: number; color?: string; className?: string }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 32 32" className={className} aria-hidden="true">
-      <path d="M16 3c-6 0-10 4.5-10 10.5V28l3-2.5 3.5 2.5 3.5-2.5 3.5 2.5 3.5-2.5 3 2.5V13.5C26 7.5 22 3 16 3z" fill={color} opacity="0.9" />
-      <circle cx="12.5" cy="14" r="2" fill="#0f1014" />
-      <circle cx="19.5" cy="14" r="2" fill="#0f1014" />
-    </svg>
-  );
+export function GhostGlyph({ size = 40, color = "#fbf6ec", className = "drift" }: { size?: number; color?: string; className?: string }) {
+  return <CuteGhost size={size} tint={color} className={className} />;
 }
 
-const CELL_COLOR: Record<Cell["status"], string> = { pass: "#2e7d68", fail: "#ff5d6c", flaky: "#f5b54a", unarmed: "#3a3d4c" };
+const CELL_COLOR: Record<Cell["status"], string> = { pass: "#2f9e78", fail: "#ff5d70", flaky: "#ffc53d", unarmed: "#4b3f6b" };
 
 /** Haunting Threshold heatmap: x = offset from anchor (ms), y = outage duration (ms). */
 export function ThresholdMap({ sweep, anchorLabel }: { sweep: SweepResult; anchorLabel: string }) {
@@ -147,11 +142,11 @@ export function ThresholdMap({ sweep, anchorLabel }: { sweep: SweepResult; ancho
             }),
           )}
           {rows.map((o, r) => (
-            <text key={o} x={left - 8} y={top + r * ch + ch / 2 + 4} textAnchor="end" fontSize="10.5" fill="#8b8ea3" fontFamily="ui-monospace">{o}</text>
+            <text key={o} x={left - 8} y={top + r * ch + ch / 2 + 4} textAnchor="end" fontSize="10.5" fill="#c9bde9" fontFamily="ui-monospace">{o}</text>
           ))}
-          {offsetMs.map((off, c) => (c % 2 === 0 ? <text key={off} x={left + c * cw + cw / 2} y={top + outageMs.length * ch + 14} textAnchor="middle" fontSize="10.5" fill="#8b8ea3" fontFamily="ui-monospace">{off}</text> : null))}
+          {offsetMs.map((off, c) => (c % 2 === 0 ? <text key={off} x={left + c * cw + cw / 2} y={top + outageMs.length * ch + 14} textAnchor="middle" fontSize="10.5" fill="#c9bde9" fontFamily="ui-monospace">{off}</text> : null))}
           <line x1={left + offsetMs.indexOf(0) * cw} x2={left + offsetMs.indexOf(0) * cw} y1={top} y2={top + outageMs.length * ch} stroke="#e6e6ef" strokeDasharray="3 3" opacity="0.7" />
-          <text x={left + (offsetMs.length * cw) / 2} y={H - 6} textAnchor="middle" fontSize="11" fill="#8b8ea3">offset of the outage from {anchorLabel} (ms) → · rows: outage duration (ms)</text>
+          <text x={left + (offsetMs.length * cw) / 2} y={H - 6} textAnchor="middle" fontSize="12" fill="#c9bde9">offset of the outage from {anchorLabel} (ms) → · rows: outage duration (ms)</text>
         </svg>
       </div>
       <div className="row small muted" style={{ minHeight: 22 }}>

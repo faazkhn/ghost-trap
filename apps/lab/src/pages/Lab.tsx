@@ -5,6 +5,7 @@ import { call } from "../rpc.js";
 import { prefersReducedMotion, selKey, useLab } from "../state.js";
 import { hauntedSegments, LifecycleRow, ProvenanceBadge, Waveform } from "../components/viz.js";
 import { VIEWS } from "../views/index.js";
+import { CuteGhost, Pumpkin } from "../components/scenery.js";
 
 const snapAt = (snaps: Snapshot[] | undefined, t: number) => {
   if (!snaps?.length) return undefined;
@@ -121,7 +122,7 @@ export function LabPage() {
             {app.anchorPresets.map((p) => <option key={p.id} value={p.id}>{p.label}</option>)}
           </select>
         </div>
-        <button className="btn primary" onClick={doRelease} disabled={busy || !ghost}>{busy ? "Releasing…" : "Release"}</button>
+        <button className="btn primary" onClick={doRelease} disabled={busy || !ghost} aria-busy={busy}>{busy ? "Releasing…" : "Release"}</button>
       </div>
       {ghost && (
         <p className="small muted" style={{ marginTop: 8 }}>
@@ -141,7 +142,8 @@ export function LabPage() {
               const snap = snapAt(u.snapshots, t);
               const failedNow = which === "haunted" && u.verdict === "fail" && firstV !== undefined && t >= firstV;
               return (
-                <article key={which} className={`universe ${which === "haunted" ? "haunted" : ""} ${failedNow ? "failed pulse-once" : ""}`} aria-label={`${which} universe`}>
+                <article key={which} className={`frame universe ${which === "haunted" ? "haunted" : ""} ${failedNow ? "failed pulse-once" : ""}`} aria-label={`${which} universe`}>
+                  <div className="inner">
                   <header>
                     <b>{which === "control" ? "Healthy universe" : "Haunted universe"}</b>
                     <span className="row" style={{ gap: 8 }}>
@@ -150,6 +152,7 @@ export function LabPage() {
                     </span>
                   </header>
                   <div className="body">{snap ? <View server={snap.server} clients={snap.clients} /> : null}</div>
+                  </div>
                 </article>
               );
             })}
@@ -168,16 +171,26 @@ export function LabPage() {
             <LifecycleRow label="Healthy universe requests" records={rel.result.control.lifecycle.filter((r) => r.sentAt <= t)} domain={domain} />
             <div className="small muted">Requests · haunted</div>
             <LifecycleRow label="Haunted universe requests" records={rel.result.haunted.lifecycle.filter((r) => r.sentAt <= t)} domain={domain} />
-            <input className="scrub" type="range" min={0} max={domain[1]} step={1} value={t} onChange={(e) => { cancelAnimationFrame(raf.current); setT(Number(e.target.value)); }} aria-label="Scrub virtual time" />
+            <div className="batbar">
+              <input className="scrub" type="range" min={0} max={domain[1]} step={1} value={t} style={{ ["--pct" as string]: `${(t / domain[1]) * 100}%` }} onChange={(e) => { cancelAnimationFrame(raf.current); setT(Number(e.target.value)); }} aria-label="Scrub virtual time" aria-valuetext={`${Math.round(t)} milliseconds of virtual time`} />
+            </div>
             <div className="small muted mono">
               {rel.result.haunted.lifecycle.filter((r) => r.outcome !== "delivered").map((r) => `#${r.id} ${r.route}: ${r.outcome}`).join(" · ") || "no request was dropped"} · engine time {rel.ms.toFixed(1)} ms in this browser
             </div>
           </div>
 
           {showClaim && violations.map((v) => (
-            <div key={v.id} className="claim pulse-once" role="alert">
-              <div className="says"><div className="k">The app says</div>{v.violation?.claim ?? "—"}</div>
-              <div className="evidence"><div className="k">The evidence says · {v.id}</div>{v.violation?.evidence ?? v.violation?.message}</div>
+            <div key={v.id} className="dialogue" role="alert">
+              <div className="portrait frame">
+                <span className="tiny"><Pumpkin size={22} /></span>
+                <div className="inner"><CuteGhost size={64} className="drift" /></div>
+              </div>
+              <div className="box pulse-once">
+                <span className="nametag">The app says</span>
+                <div className="says">“{v.violation?.claim ?? "—"}”</div>
+                <div className="evidence"><span className="k">Evidence · {v.id}</span>{v.violation?.evidence ?? v.violation?.message}</div>
+                <span className="next" aria-hidden="true" />
+              </div>
             </div>
           ))}
           {t >= domain[1] - 301 && violations.length === 0 && (

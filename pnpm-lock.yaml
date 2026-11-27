@@ -50,6 +50,9 @@ importers:
       '@ghost-trap/ghostcart':
         specifier: workspace:*
         version: link:../../hauntbench/apps/ghostcart
+      '@ghost-trap/ghostchat':
+        specifier: workspace:*
+        version: link:../../hauntbench/apps/ghostchat
       '@ghost-trap/ghostdocs':
         specifier: workspace:*
         version: link:../../hauntbench/apps/ghostdocs
